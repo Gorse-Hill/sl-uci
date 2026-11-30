@@ -1,0 +1,50 @@
+test_events_are_atomic_signed_chained_and_gaps_detected (test_acceptance.TestAudit.test_events_are_atomic_signed_chained_and_gaps_detected) ... ok
+test_failed_delivery_is_detectable (test_acceptance.TestAudit.test_failed_delivery_is_detectable) ... ok
+test_service_continues_when_registry_unreachable_client_side_reconcile (test_acceptance.TestAudit.test_service_continues_when_registry_unreachable_client_side_reconcile)
+Institutions queue assignments locally and reconcile later; replaying the queue creates no duplicate side effects. ... ok
+test_tampering_with_the_primary_store_is_detected (test_acceptance.TestAudit.test_tampering_with_the_primary_store_is_detected) ... ok
+test_rate_limit (test_acceptance.TestAuth.test_rate_limit) ... ok
+test_replay_bad_signature_and_expiry (test_acceptance.TestAuth.test_replay_bad_signature_and_expiry) ... ok
+test_raw_local_keys_and_sectoral_payloads_rejected (test_acceptance.TestBoundary.test_raw_local_keys_and_sectoral_payloads_rejected) ... ok
+test_token_must_be_a_token (test_acceptance.TestBoundary.test_token_must_be_a_token) ... ok
+test_unknown_fields_rejected (test_acceptance.TestBoundary.test_unknown_fields_rejected) ... ok
+test_dispute_holds_and_merge_rolls_back_with_history (test_acceptance.TestCases.test_dispute_holds_and_merge_rolls_back_with_history) ... ok
+test_essential_service_fallback_signal (test_acceptance.TestCases.test_essential_service_fallback_signal)
+A held or unknown reference answers with guidance to continue locally, never with a denial of service. ... ok
+test_lifecycle_transitions (test_acceptance.TestCases.test_lifecycle_transitions) ... ok
+test_idempotency_key_replays_the_same_response (test_acceptance.TestIdentifiers.test_idempotency_key_replays_the_same_response) ... ok
+test_profile_versioning_keeps_legacy_identifiers_valid (test_acceptance.TestIdentifiers.test_profile_versioning_keeps_legacy_identifiers_valid) ... ok
+test_uniqueness_under_concurrent_assignment_and_retry (test_acceptance.TestIdentifiers.test_uniqueness_under_concurrent_assignment_and_retry) ... ok
+test_cross_institution_link_and_match (test_acceptance.TestMatchAndLink.test_cross_institution_link_and_match) ... ok
+test_purpose_and_accreditation_enforced_on_every_protected_operation (test_acceptance.TestPolicy.test_purpose_and_accreditation_enforced_on_every_protected_operation) ... ok
+test_roles_are_separate (test_acceptance.TestPolicy.test_roles_are_separate) ... ok
+test_all_fifteen_scenarios_pass (test_dr_harness.TestDRHarness.test_all_fifteen_scenarios_pass) ... /home/claude/work/sluci04/tests/test_dr_harness.py:17: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpniicxvgo/dr_results.json' mode='r' encoding='utf-8'>
+  data = json.load(open(os.path.join(out, "dr_results.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_institution_endpoints_match_the_contract (test_openapi_conformance.TestContractBehaviour.test_institution_endpoints_match_the_contract) ... ok
+test_operator_and_oversight_endpoints_match_the_contract (test_openapi_conformance.TestContractBehaviour.test_operator_and_oversight_endpoints_match_the_contract) ... ok
+test_public_endpoints (test_openapi_conformance.TestContractBehaviour.test_public_endpoints) ... ok
+test_requests_the_contract_rejects_are_rejected_by_the_service (test_openapi_conformance.TestContractBehaviour.test_requests_the_contract_rejects_are_rejected_by_the_service) ... ok
+test_unsigned_and_wrong_role_calls_use_the_error_shape (test_openapi_conformance.TestContractBehaviour.test_unsigned_and_wrong_role_calls_use_the_error_shape) ... ok
+test_every_reference_resolves_and_operation_ids_are_unique (test_openapi_conformance.TestContractStructure.test_every_reference_resolves_and_operation_ids_are_unique) ... ok
+test_routes_and_spec_describe_the_same_operations (test_openapi_conformance.TestContractStructure.test_routes_and_spec_describe_the_same_operations) ... ok
+test_demo_credentials_route_closes_when_demo_mode_is_off (test_v04_decisions.TestDemoSwitch.test_demo_credentials_route_closes_when_demo_mode_is_off) ... ok
+test_check_symbol_uses_the_37_symbol_alphabet_and_old_check_stays_valid (test_v04_decisions.TestP01CheckSymbol.test_check_symbol_uses_the_37_symbol_alphabet_and_old_check_stays_valid) ... ok
+test_every_single_substitution_and_adjacent_swap_is_caught (test_v04_decisions.TestP01CheckSymbol.test_every_single_substitution_and_adjacent_swap_is_caught) ... ok
+test_new_issue_records_the_attestation_and_missing_one_is_refused (test_v04_decisions.TestP02LocalDuplicateCheck.test_new_issue_records_the_attestation_and_missing_one_is_refused) ... ok
+test_unknown_retired_and_suspended_look_alike_outside_the_callers_linkage (test_v04_decisions.TestP03CoarseValidation.test_unknown_retired_and_suspended_look_alike_outside_the_callers_linkage) ... ok
+test_same_record_gives_unrelated_tokens_per_purpose (test_v04_decisions.TestP04PerPurposeKeys.test_same_record_gives_unrelated_tokens_per_purpose) ... ok
+test_token_for_other_purpose_does_not_match (test_v04_decisions.TestP04Service.test_token_for_other_purpose_does_not_match) ... ok
+test_retention_schedule_carries_a_class_field (test_v04_decisions.TestP05PurposeCatalogue.test_retention_schedule_carries_a_class_field) ... ok
+test_structured_legal_reference_and_effective_window (test_v04_decisions.TestP05PurposeCatalogue.test_structured_legal_reference_and_effective_window) ... ok
+test_higher_risk_merge_needs_a_second_reviewer (test_v04_decisions.TestP06MergeRules.test_higher_risk_merge_needs_a_second_reviewer) ... ok
+test_survivor_has_more_linkages_and_override_needs_a_reason (test_v04_decisions.TestP06MergeRules.test_survivor_has_more_linkages_and_override_needs_a_reason) ... ok
+test_tie_goes_to_the_earlier_issue_and_an_override_reverses_it (test_v04_decisions.TestP06MergeRules.test_tie_goes_to_the_earlier_issue_and_an_override_reverses_it) ... ok
+test_held_reference_reports_unable_to_determine (test_v04_decisions.TestP07P08MatchResponses.test_held_reference_reports_unable_to_determine) ... ok
+test_outcome_categories_coverage_review_flag_and_correction_route (test_v04_decisions.TestP07P08MatchResponses.test_outcome_categories_coverage_review_flag_and_correction_route) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 10.221s
+
+OK

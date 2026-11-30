@@ -1,0 +1,23 @@
+{
+ "issued_active_other_institution": {
+  "outcome": "confirmed_active",
+  "valid": true
+ },
+ "suspended_other_institution": {
+  "outcome": "not_confirmed",
+  "valid": false
+ },
+ "never_issued_other_institution": {
+  "outcome": "not_confirmed",
+  "valid": false
+ },
+ "issued_own_linkage": {
+  "profile": "v1.0",
+  "status": "active",
+  "valid": true
+ },
+ "check_symbol_v04": {
+  "trials": 319200,
+  "undetected": 0
+ }
+}
