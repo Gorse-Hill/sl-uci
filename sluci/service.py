@@ -23,12 +23,25 @@ class SluciError(Exception):
 
 
 ALLOWED_FIELDS = {
-    "assign": {"purpose", "token", "provisional", "local_duplicate_check_completed"},
+    "assign": {"purpose", "token", "provisional", "local_duplicate_check_completed", "intake_evidence"},
     "match": {"purpose", "token"},
     "link": {"purpose", "token", "uci", "association_basis"},
     "validate": {"purpose", "uci"},
     "case_open": {"uci", "kind", "detail", "other_uci"},
 }
+
+
+def intake_sufficiency(name_part_count, birth_year_present):
+    """How much evidence the institution held when it issued. Counts only: the registry never sees names.
+    Measured in tools/rnd/experiment6.py: collecting the missing items at issue cuts sparse-record false candidates from 0.36 to 0.05 per record."""
+    collect = []
+    if name_part_count < 3:
+        collect.append("third_name_part")
+    if not birth_year_present:
+        collect.append("birth_year")
+    full = name_part_count >= 3 and birth_year_present
+    adequate = (name_part_count >= 3) or (birth_year_present and name_part_count >= 2)
+    return {"level": "complete" if full else ("adequate" if adequate else "sparse"), "collect": collect}
 
 
 def check_body(op, body):
@@ -55,6 +68,12 @@ def check_body(op, body):
                 or not TS_RE.match(a["completed_at"]) or not isinstance(a.get("procedure_ref"), str)
                 or not 1 <= len(a["procedure_ref"]) <= 120):
             raise SluciError("BAD_DUPLICATE_CHECK", "local_duplicate_check_completed carries method (%s), completed_at and procedure_ref" % ", ".join(sorted(DUP_METHODS)), 422)
+    if "intake_evidence" in body:
+        ie = body["intake_evidence"]
+        if (not isinstance(ie, dict) or set(ie) - {"name_part_count", "birth_year_present"}
+                or not isinstance(ie.get("name_part_count"), int) or isinstance(ie.get("name_part_count"), bool)
+                or not 0 <= ie["name_part_count"] <= 10 or not isinstance(ie.get("birth_year_present"), bool)):
+            raise SluciError("BAD_INTAKE_EVIDENCE", "intake_evidence carries name_part_count (0 to 10) and birth_year_present (true or false) and no names", 422)
     if "detail" in body and (not isinstance(body["detail"], str) or len(body["detail"]) > 500):
         raise SluciError("BAD_DETAIL", "detail is text of up to 500 characters", 422)
     return body
@@ -192,8 +211,14 @@ class Registry:
                                  (uci, inst["id"], purpose, thash, now, json.dumps(att, sort_keys=True)))
                     row = conn.execute("SELECT * FROM ucis WHERE uci=?", (uci,)).fetchone()
                     resp = self._view(row, None, "issued")
+                    ie = body.get("intake_evidence")
+                    if ie:
+                        resp["intake"] = intake_sufficiency(ie["name_part_count"], ie["birth_year_present"])
+                        conn.execute("UPDATE linkages SET attestation=? WHERE uci=? AND institution_id=? AND purpose_code=? AND token_hash=?",
+                                     (json.dumps(dict(att, intake=resp["intake"]["level"]), sort_keys=True), uci, inst["id"], purpose, thash))
                     ev = self.audit.append(conn, principal["kid"], "assign.issued", uci,
                                            {"institution": inst["id"], "purpose": purpose, "token": thash[:8],
+                                            "intake_level": resp.get("intake", {}).get("level"),
                                             "profile": identifiers.ACTIVE_PROFILE, "local_check": att["method"],
                                             "procedure_ref": att["procedure_ref"], "check_completed_at": att["completed_at"]})
                     self._log_request(conn, inst["id"], "assign", purpose, "issued", uci)

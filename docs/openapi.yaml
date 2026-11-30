@@ -331,6 +331,15 @@ components:
         token: {$ref: "#/components/schemas/Token"}
         provisional: {type: boolean}
         local_duplicate_check_completed: {$ref: "#/components/schemas/LocalDuplicateCheck"}
+        intake_evidence: {$ref: "#/components/schemas/IntakeEvidence"}
+    IntakeEvidence:
+      type: object
+      additionalProperties: false
+      required: [name_part_count, birth_year_present]
+      description: Counts only. The registry holds no names and no birth dates.
+      properties:
+        name_part_count: {type: integer, minimum: 0, maximum: 10}
+        birth_year_present: {type: boolean}
     AssignResponse:
       type: object
       required: [uci, status, profile, outcome]
@@ -343,6 +352,12 @@ components:
         hold: {const: true}
         advisory: {type: string}
         replayed: {type: boolean}
+        intake:
+          type: object
+          required: [level, collect]
+          properties:
+            level: {type: string, enum: [complete, adequate, sparse]}
+            collect: {type: array, items: {type: string, enum: [third_name_part, birth_year]}}
     MatchRequest:
       type: object
       additionalProperties: false

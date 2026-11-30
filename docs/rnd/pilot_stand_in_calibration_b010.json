@@ -1,9 +1,26 @@
 {
+ "people_per_tag": {
+  "C1": 100,
+  "C2": 100,
+  "C3": 100,
+  "C4": 100,
+  "C5": 100
+ },
+ "people_for_plus_minus_5_points_by_expected_recall": {
+  "0.5": 385,
+  "0.7": 323,
+  "0.85": 196,
+  "0.95": 73
+ },
  "records_a": 500,
  "records_b": 500,
  "people_in_both": 500,
  "budget": 0.1,
  "recommended": {
+  "recall_ci95": [
+   0.816,
+   0.879
+  ],
   "review": 0.8,
   "evidence_bits": 10.0,
   "recall": 0.85,
@@ -18,6 +35,10 @@
  },
  "grid": [
   {
+   "recall_ci95": [
+    0.944,
+    0.977
+   ],
    "review": 0.8,
    "evidence_bits": 2.0,
    "recall": 0.964,
@@ -31,6 +52,10 @@
    }
   },
   {
+   "recall_ci95": [
+    0.939,
+    0.974
+   ],
    "review": 0.8,
    "evidence_bits": 4.0,
    "recall": 0.96,
@@ -44,6 +69,10 @@
    }
   },
   {
+   "recall_ci95": [
+    0.916,
+    0.958
+   ],
    "review": 0.8,
    "evidence_bits": 6.0,
    "recall": 0.94,
@@ -57,6 +86,10 @@
    }
   },
   {
+   "recall_ci95": [
+    0.882,
+    0.932
+   ],
    "review": 0.8,
    "evidence_bits": 8.0,
    "recall": 0.91,
@@ -70,6 +103,10 @@
    }
   },
   {
+   "recall_ci95": [
+    0.816,
+    0.879
+   ],
    "review": 0.8,
    "evidence_bits": 10.0,
    "recall": 0.85,
@@ -83,6 +120,10 @@
    }
   },
   {
+   "recall_ci95": [
+    0.685,
+    0.763
+   ],
    "review": 0.8,
    "evidence_bits": 12.0,
    "recall": 0.726,
@@ -96,6 +137,10 @@
    }
   },
   {
+   "recall_ci95": [
+    0.906,
+    0.951
+   ],
    "review": 0.84,
    "evidence_bits": 2.0,
    "recall": 0.932,
@@ -109,6 +154,10 @@
    }
   },
   {
+   "recall_ci95": [
+    0.902,
+    0.948
+   ],
    "review": 0.84,
    "evidence_bits": 4.0,
    "recall": 0.928,
@@ -122,6 +171,10 @@
    }
   },
   {
+   "recall_ci95": [
+    0.879,
+    0.93
+   ],
    "review": 0.84,
    "evidence_bits": 6.0,
    "recall": 0.908,
@@ -135,6 +188,10 @@
    }
   },
   {
+   "recall_ci95": [
+    0.849,
+    0.906
+   ],
    "review": 0.84,
    "evidence_bits": 8.0,
    "recall": 0.88,
@@ -148,6 +205,10 @@
    }
   },
   {
+   "recall_ci95": [
+    0.788,
+    0.855
+   ],
    "review": 0.84,
    "evidence_bits": 10.0,
    "recall": 0.824,
@@ -161,6 +222,10 @@
    }
   },
   {
+   "recall_ci95": [
+    0.671,
+    0.75
+   ],
    "review": 0.84,
    "evidence_bits": 12.0,
    "recall": 0.712,
@@ -174,6 +239,10 @@
    }
   },
   {
+   "recall_ci95": [
+    0.842,
+    0.9
+   ],
    "review": 0.88,
    "evidence_bits": 2.0,
    "recall": 0.874,
@@ -187,6 +256,10 @@
    }
   },
   {
+   "recall_ci95": [
+    0.838,
+    0.897
+   ],
    "review": 0.88,
    "evidence_bits": 4.0,
    "recall": 0.87,
@@ -200,6 +273,10 @@
    }
   },
   {
+   "recall_ci95": [
+    0.816,
+    0.879
+   ],
    "review": 0.88,
    "evidence_bits": 6.0,
    "recall": 0.85,
@@ -213,6 +290,10 @@
    }
   },
   {
+   "recall_ci95": [
+    0.786,
+    0.853
+   ],
    "review": 0.88,
    "evidence_bits": 8.0,
    "recall": 0.822,
@@ -226,6 +307,10 @@
    }
   },
   {
+   "recall_ci95": [
+    0.729,
+    0.803
+   ],
    "review": 0.88,
    "evidence_bits": 10.0,
    "recall": 0.768,
@@ -239,6 +324,10 @@
    }
   },
   {
+   "recall_ci95": [
+    0.626,
+    0.708
+   ],
    "review": 0.88,
    "evidence_bits": 12.0,
    "recall": 0.668,
@@ -252,6 +341,10 @@
    }
   },
   {
+   "recall_ci95": [
+    0.782,
+    0.849
+   ],
    "review": 0.92,
    "evidence_bits": 2.0,
    "recall": 0.818,
@@ -265,6 +358,10 @@
    }
   },
   {
+   "recall_ci95": [
+    0.778,
+    0.846
+   ],
    "review": 0.92,
    "evidence_bits": 4.0,
    "recall": 0.814,
@@ -278,6 +375,10 @@
    }
   },
   {
+   "recall_ci95": [
+    0.756,
+    0.827
+   ],
    "review": 0.92,
    "evidence_bits": 6.0,
    "recall": 0.794,
@@ -291,6 +392,10 @@
    }
   },
   {
+   "recall_ci95": [
+    0.727,
+    0.801
+   ],
    "review": 0.92,
    "evidence_bits": 8.0,
    "recall": 0.766,
@@ -304,6 +409,10 @@
    }
   },
   {
+   "recall_ci95": [
+    0.677,
+    0.756
+   ],
    "review": 0.92,
    "evidence_bits": 10.0,
    "recall": 0.718,
@@ -317,6 +426,10 @@
    }
   },
   {
+   "recall_ci95": [
+    0.581,
+    0.665
+   ],
    "review": 0.92,
    "evidence_bits": 12.0,
    "recall": 0.624,

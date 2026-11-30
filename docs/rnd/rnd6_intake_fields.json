@@ -1,0 +1,18 @@
+{
+ "Sparse as recorded today": {
+  "recall": 0.8422222222222221,
+  "false_per_record": 0.35555555555555557
+ },
+ "Birth year collected at issue": {
+  "recall": 0.898888888888889,
+  "false_per_record": 0.11111111111111112
+ },
+ "Third name part collected at issue": {
+  "recall": 0.98,
+  "false_per_record": 0.1811111111111111
+ },
+ "Birth year and all name parts collected": {
+  "recall": 0.9844444444444443,
+  "false_per_record": 0.04666666666666667
+ }
+}

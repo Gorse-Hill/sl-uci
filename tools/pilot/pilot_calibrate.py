@@ -11,6 +11,20 @@ sys.path.insert(0, ROOT)
 from sluci import linkage as L
 
 
+def wilson(k, n, z=1.96):
+    """95% Wilson interval for a proportion."""
+    if not n:
+        return None
+    p = k / n; d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d; h = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / d
+    return [round(c - h, 3), round(c + h, 3)]
+
+
+def people_for_margin(p, margin=0.05, z=1.96):
+    """People per cohort tag that give a 95% interval of plus or minus `margin` around an expected recall p."""
+    return int(round(z * z * p * (1 - p) / (margin * margin) + 0.5))
+
+
 def load(path):
     A, B, skipped = [], [], 0
     for row in csv.DictReader(open(path, newline="", encoding="utf-8")):
@@ -51,10 +65,12 @@ def calibrate(A, B, norm="N1", budget=0.10):
             idx = [i for i, r in enumerate(A) if r["tag"] == t and r["pid"] in truth]
             per[t] = sum(1 for i in idx if i in hit) / len(idx) if idx else None
         denom = sum(1 for r in A if r["pid"] in truth)
-        grid.append({"review": review, "evidence_bits": bits, "recall": len(hit) / denom if denom else None, "false_per_record": fc / len(A), "recall_by_tag": per})
+        grid.append({"recall_ci95": wilson(len(hit), denom), "review": review, "evidence_bits": bits, "recall": len(hit) / denom if denom else None, "false_per_record": fc / len(A), "recall_by_tag": per})
     ok = [g for g in grid if g["false_per_record"] <= budget]
     pick = max(ok, key=lambda g: min(v for v in g["recall_by_tag"].values() if v is not None)) if ok else None
-    return {"records_a": len(A), "records_b": len(B), "people_in_both": len(truth & {r["pid"] for r in A}), "budget": budget,
+    sizes = {str(p): people_for_margin(p) for p in (0.5, 0.7, 0.85, 0.95)}
+    per_tag_n = {t: sum(1 for r in A if r["tag"] == t and r["pid"] in truth) for t in tags}
+    return {"people_per_tag": per_tag_n, "people_for_plus_minus_5_points_by_expected_recall": sizes, "records_a": len(A), "records_b": len(B), "people_in_both": len(truth & {r["pid"] for r in A}), "budget": budget,
             "recommended": pick, "grid": grid}
 
 

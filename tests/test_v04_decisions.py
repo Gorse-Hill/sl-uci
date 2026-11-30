@@ -217,3 +217,25 @@ class TestDemoSwitch(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestIntakeEvidence(Base):
+    def test_assign_reports_intake_level_without_names(self):
+        cl, key = self.inst()
+        code, b = cl.post("/api/v1/assign", {"purpose": PUR, "token": tokenise(key, "IN-1", PUR), "local_duplicate_check_completed": ATT,
+                                             "intake_evidence": {"name_part_count": 1, "birth_year_present": False}})
+        self.assertEqual((code, b["intake"]["level"]), (200, "sparse"))
+        self.assertEqual(b["intake"]["collect"], ["third_name_part", "birth_year"])
+        code, b = cl.post("/api/v1/assign", {"purpose": PUR, "token": tokenise(key, "IN-2", PUR), "local_duplicate_check_completed": ATT,
+                                             "intake_evidence": {"name_part_count": 3, "birth_year_present": True}})
+        self.assertEqual(b["intake"]["level"], "complete")
+        code, b = cl.post("/api/v1/assign", {"purpose": PUR, "token": tokenise(key, "IN-3", PUR), "local_duplicate_check_completed": ATT,
+                                             "intake_evidence": {"name_part_count": 2, "birth_year_present": True, "name": "x"}})
+        self.assertEqual((code, b["error"]["code"]), (422, "BAD_INTAKE_EVIDENCE"))
+
+    def test_levels(self):
+        from sluci.service import intake_sufficiency as f
+        self.assertEqual(f(3, True), {"level": "complete", "collect": []})
+        self.assertEqual(f(3, False), {"level": "adequate", "collect": ["birth_year"]})
+        self.assertEqual(f(2, True), {"level": "adequate", "collect": ["third_name_part"]})
+        self.assertEqual(f(1, False), {"level": "sparse", "collect": ["third_name_part", "birth_year"]})
