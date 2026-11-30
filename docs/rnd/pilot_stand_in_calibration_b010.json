@@ -1,0 +1,334 @@
+{
+ "records_a": 500,
+ "records_b": 500,
+ "people_in_both": 500,
+ "budget": 0.1,
+ "recommended": {
+  "review": 0.8,
+  "evidence_bits": 10.0,
+  "recall": 0.85,
+  "false_per_record": 0.036,
+  "recall_by_tag": {
+   "C1": 0.96,
+   "C2": 0.9,
+   "C3": 0.93,
+   "C4": 0.57,
+   "C5": 0.89
+  }
+ },
+ "grid": [
+  {
+   "review": 0.8,
+   "evidence_bits": 2.0,
+   "recall": 0.964,
+   "false_per_record": 1.376,
+   "recall_by_tag": {
+    "C1": 1.0,
+    "C2": 0.97,
+    "C3": 1.0,
+    "C4": 0.92,
+    "C5": 0.93
+   }
+  },
+  {
+   "review": 0.8,
+   "evidence_bits": 4.0,
+   "recall": 0.96,
+   "false_per_record": 0.97,
+   "recall_by_tag": {
+    "C1": 1.0,
+    "C2": 0.97,
+    "C3": 1.0,
+    "C4": 0.9,
+    "C5": 0.93
+   }
+  },
+  {
+   "review": 0.8,
+   "evidence_bits": 6.0,
+   "recall": 0.94,
+   "false_per_record": 0.534,
+   "recall_by_tag": {
+    "C1": 1.0,
+    "C2": 0.96,
+    "C3": 1.0,
+    "C4": 0.81,
+    "C5": 0.93
+   }
+  },
+  {
+   "review": 0.8,
+   "evidence_bits": 8.0,
+   "recall": 0.91,
+   "false_per_record": 0.222,
+   "recall_by_tag": {
+    "C1": 1.0,
+    "C2": 0.96,
+    "C3": 0.97,
+    "C4": 0.7,
+    "C5": 0.92
+   }
+  },
+  {
+   "review": 0.8,
+   "evidence_bits": 10.0,
+   "recall": 0.85,
+   "false_per_record": 0.036,
+   "recall_by_tag": {
+    "C1": 0.96,
+    "C2": 0.9,
+    "C3": 0.93,
+    "C4": 0.57,
+    "C5": 0.89
+   }
+  },
+  {
+   "review": 0.8,
+   "evidence_bits": 12.0,
+   "recall": 0.726,
+   "false_per_record": 0.01,
+   "recall_by_tag": {
+    "C1": 0.9,
+    "C2": 0.78,
+    "C3": 0.81,
+    "C4": 0.37,
+    "C5": 0.77
+   }
+  },
+  {
+   "review": 0.84,
+   "evidence_bits": 2.0,
+   "recall": 0.932,
+   "false_per_record": 1.176,
+   "recall_by_tag": {
+    "C1": 0.99,
+    "C2": 0.92,
+    "C3": 0.96,
+    "C4": 0.9,
+    "C5": 0.89
+   }
+  },
+  {
+   "review": 0.84,
+   "evidence_bits": 4.0,
+   "recall": 0.928,
+   "false_per_record": 0.778,
+   "recall_by_tag": {
+    "C1": 0.99,
+    "C2": 0.92,
+    "C3": 0.96,
+    "C4": 0.88,
+    "C5": 0.89
+   }
+  },
+  {
+   "review": 0.84,
+   "evidence_bits": 6.0,
+   "recall": 0.908,
+   "false_per_record": 0.444,
+   "recall_by_tag": {
+    "C1": 0.99,
+    "C2": 0.91,
+    "C3": 0.96,
+    "C4": 0.79,
+    "C5": 0.89
+   }
+  },
+  {
+   "review": 0.84,
+   "evidence_bits": 8.0,
+   "recall": 0.88,
+   "false_per_record": 0.178,
+   "recall_by_tag": {
+    "C1": 0.99,
+    "C2": 0.91,
+    "C3": 0.94,
+    "C4": 0.68,
+    "C5": 0.88
+   }
+  },
+  {
+   "review": 0.84,
+   "evidence_bits": 10.0,
+   "recall": 0.824,
+   "false_per_record": 0.028,
+   "recall_by_tag": {
+    "C1": 0.96,
+    "C2": 0.85,
+    "C3": 0.9,
+    "C4": 0.55,
+    "C5": 0.86
+   }
+  },
+  {
+   "review": 0.84,
+   "evidence_bits": 12.0,
+   "recall": 0.712,
+   "false_per_record": 0.006,
+   "recall_by_tag": {
+    "C1": 0.9,
+    "C2": 0.74,
+    "C3": 0.81,
+    "C4": 0.37,
+    "C5": 0.74
+   }
+  },
+  {
+   "review": 0.88,
+   "evidence_bits": 2.0,
+   "recall": 0.874,
+   "false_per_record": 1.126,
+   "recall_by_tag": {
+    "C1": 0.99,
+    "C2": 0.84,
+    "C3": 0.95,
+    "C4": 0.87,
+    "C5": 0.72
+   }
+  },
+  {
+   "review": 0.88,
+   "evidence_bits": 4.0,
+   "recall": 0.87,
+   "false_per_record": 0.728,
+   "recall_by_tag": {
+    "C1": 0.99,
+    "C2": 0.84,
+    "C3": 0.95,
+    "C4": 0.85,
+    "C5": 0.72
+   }
+  },
+  {
+   "review": 0.88,
+   "evidence_bits": 6.0,
+   "recall": 0.85,
+   "false_per_record": 0.408,
+   "recall_by_tag": {
+    "C1": 0.99,
+    "C2": 0.83,
+    "C3": 0.95,
+    "C4": 0.76,
+    "C5": 0.72
+   }
+  },
+  {
+   "review": 0.88,
+   "evidence_bits": 8.0,
+   "recall": 0.822,
+   "false_per_record": 0.168,
+   "recall_by_tag": {
+    "C1": 0.99,
+    "C2": 0.83,
+    "C3": 0.93,
+    "C4": 0.65,
+    "C5": 0.71
+   }
+  },
+  {
+   "review": 0.88,
+   "evidence_bits": 10.0,
+   "recall": 0.768,
+   "false_per_record": 0.028,
+   "recall_by_tag": {
+    "C1": 0.96,
+    "C2": 0.78,
+    "C3": 0.89,
+    "C4": 0.52,
+    "C5": 0.69
+   }
+  },
+  {
+   "review": 0.88,
+   "evidence_bits": 12.0,
+   "recall": 0.668,
+   "false_per_record": 0.006,
+   "recall_by_tag": {
+    "C1": 0.9,
+    "C2": 0.7,
+    "C3": 0.8,
+    "C4": 0.34,
+    "C5": 0.6
+   }
+  },
+  {
+   "review": 0.92,
+   "evidence_bits": 2.0,
+   "recall": 0.818,
+   "false_per_record": 1.094,
+   "recall_by_tag": {
+    "C1": 0.98,
+    "C2": 0.79,
+    "C3": 0.95,
+    "C4": 0.82,
+    "C5": 0.55
+   }
+  },
+  {
+   "review": 0.92,
+   "evidence_bits": 4.0,
+   "recall": 0.814,
+   "false_per_record": 0.696,
+   "recall_by_tag": {
+    "C1": 0.98,
+    "C2": 0.79,
+    "C3": 0.95,
+    "C4": 0.8,
+    "C5": 0.55
+   }
+  },
+  {
+   "review": 0.92,
+   "evidence_bits": 6.0,
+   "recall": 0.794,
+   "false_per_record": 0.38,
+   "recall_by_tag": {
+    "C1": 0.98,
+    "C2": 0.78,
+    "C3": 0.95,
+    "C4": 0.71,
+    "C5": 0.55
+   }
+  },
+  {
+   "review": 0.92,
+   "evidence_bits": 8.0,
+   "recall": 0.766,
+   "false_per_record": 0.154,
+   "recall_by_tag": {
+    "C1": 0.98,
+    "C2": 0.78,
+    "C3": 0.93,
+    "C4": 0.6,
+    "C5": 0.54
+   }
+  },
+  {
+   "review": 0.92,
+   "evidence_bits": 10.0,
+   "recall": 0.718,
+   "false_per_record": 0.026,
+   "recall_by_tag": {
+    "C1": 0.96,
+    "C2": 0.73,
+    "C3": 0.89,
+    "C4": 0.48,
+    "C5": 0.53
+   }
+  },
+  {
+   "review": 0.92,
+   "evidence_bits": 12.0,
+   "recall": 0.624,
+   "false_per_record": 0.006,
+   "recall_by_tag": {
+    "C1": 0.9,
+    "C2": 0.65,
+    "C3": 0.8,
+    "C4": 0.31,
+    "C5": 0.46
+   }
+  }
+ ],
+ "rows_without_consent_ref": 0
+}

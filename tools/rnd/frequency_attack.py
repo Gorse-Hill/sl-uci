@@ -11,7 +11,8 @@ from sluci import linkage as L      # noqa: E402
 
 
 def attack(records, norm, salt):
-    enc = [(r["parts"][0], L.encode(r["parts"][:1], norm, salt=str(r["year"]) if salt else "")[0]) for r in records if r["parts"] and r["year"]]
+    sf = {False: lambda r: "", True: lambda r: str(r["year"]), "decade": lambda r: L.bucket(r["year"])}[salt]
+    enc = [(r["parts"][0], L.encode(r["parts"][:1], norm, salt=sf(r))[0]) for r in records if r["parts"] and r["year"]]
     truth = collections.Counter(n for n, _ in enc)
     public_rank = [n for n, _ in truth.most_common()]
     filt = collections.Counter(f for _, f in enc)
@@ -28,8 +29,8 @@ def main():
     res = {}
     for seed in (11, 22, 33):
         g = cohorts.generate(seed); A = g[[k for k in g if k.startswith("C1")][0]][0]
-        for salt in (False, True):
-            res.setdefault("salted_by_birth_year" if salt else "plain", []).append(attack(A, "N1", salt))
+        for salt in (False, True, "decade"):
+            res.setdefault({False: "plain", True: "salted_by_birth_year", "decade": "salted_by_birth_decade"}[salt], []).append(attack(A, "N1", salt))
     out = {k: {m: sum(x[m] for x in v) / len(v) for m in v[0]} for k, v in res.items()}
     json.dump(out, open(os.path.join(a.out, "rnd2_frequency.json"), "w"), indent=1)
     for k, v in out.items():

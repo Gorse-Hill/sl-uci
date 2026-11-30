@@ -12,5 +12,12 @@
   "distinct_names": 127.33333333333333,
   "guessed": 0.006141050421493225,
   "top_filter_share": 0.008619499161207552
+ },
+ "salted_by_birth_decade": {
+  "records": 271.0,
+  "distinct_filters": 219.66666666666666,
+  "distinct_names": 127.33333333333333,
+  "guessed": 0.033384088487725026,
+  "top_filter_share": 0.02336202658566477
  }
 }

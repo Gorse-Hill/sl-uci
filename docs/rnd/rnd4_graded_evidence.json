@@ -1,0 +1,161 @@
+{
+ "seeds": [
+  11,
+  22,
+  33
+ ],
+ "tune_seeds": [
+  101,
+  102
+ ],
+ "budgets": {
+  "N1|none|0.10": {
+   "cohorts": {
+    "C1 Latin script, standard spellings": {
+     "recall": 0.991111111111111,
+     "false_per_record": 0.05111111111111111
+    },
+    "C2 Latin script, variant spellings": {
+     "recall": 0.9266666666666667,
+     "false_per_record": 0.06111111111111111
+    },
+    "C3 Arabic-script transliteration": {
+     "recall": 0.9633333333333333,
+     "false_per_record": 0.056666666666666664
+    },
+    "C4 Sparse records (missing parts, no birth year)": {
+     "recall": 0.7422222222222222,
+     "false_per_record": 0.12333333333333334
+    },
+    "C5 Entry errors (typing slips)": {
+     "recall": 0.8833333333333333,
+     "false_per_record": 0.06666666666666667
+    }
+   },
+   "mean_recall": 0.9013333333333333,
+   "worst_recall": 0.7422222222222222,
+   "gap": 0.24888888888888883,
+   "mean_false_per_record": 0.07177777777777777,
+   "setting": {
+    "normalisation": "N1",
+    "salt": "none",
+    "review": 0.8,
+    "evidence_bits": 8.0,
+    "false_budget": 0.1
+   },
+   "tune_worst_recall": 0.7133333333333334,
+   "tune_false": 0.079
+  },
+  "N1|none|0.20": {
+   "cohorts": {
+    "C1 Latin script, standard spellings": {
+     "recall": 0.9966666666666667,
+     "false_per_record": 0.08666666666666667
+    },
+    "C2 Latin script, variant spellings": {
+     "recall": 0.9511111111111111,
+     "false_per_record": 0.1388888888888889
+    },
+    "C3 Arabic-script transliteration": {
+     "recall": 0.98,
+     "false_per_record": 0.18333333333333335
+    },
+    "C4 Sparse records (missing parts, no birth year)": {
+     "recall": 0.8488888888888889,
+     "false_per_record": 0.3544444444444445
+    },
+    "C5 Entry errors (typing slips)": {
+     "recall": 0.8977777777777778,
+     "false_per_record": 0.12777777777777777
+    }
+   },
+   "mean_recall": 0.9348888888888889,
+   "worst_recall": 0.8488888888888889,
+   "gap": 0.14777777777777779,
+   "mean_false_per_record": 0.17822222222222223,
+   "setting": {
+    "normalisation": "N1",
+    "salt": "none",
+    "review": 0.8,
+    "evidence_bits": 6.0,
+    "false_budget": 0.2
+   },
+   "tune_worst_recall": 0.8316666666666667,
+   "tune_false": 0.17866666666666667
+  },
+  "N2|none|0.10": {
+   "cohorts": {
+    "C1 Latin script, standard spellings": {
+     "recall": 0.9777777777777777,
+     "false_per_record": 0.07777777777777778
+    },
+    "C2 Latin script, variant spellings": {
+     "recall": 0.9122222222222223,
+     "false_per_record": 0.06555555555555555
+    },
+    "C3 Arabic-script transliteration": {
+     "recall": 0.9433333333333334,
+     "false_per_record": 0.061111111111111116
+    },
+    "C4 Sparse records (missing parts, no birth year)": {
+     "recall": 0.7388888888888889,
+     "false_per_record": 0.1822222222222222
+    },
+    "C5 Entry errors (typing slips)": {
+     "recall": 0.7833333333333333,
+     "false_per_record": 0.10111111111111111
+    }
+   },
+   "mean_recall": 0.8711111111111112,
+   "worst_recall": 0.7388888888888889,
+   "gap": 0.23888888888888882,
+   "mean_false_per_record": 0.09755555555555555,
+   "setting": {
+    "normalisation": "N2",
+    "salt": "none",
+    "review": 0.88,
+    "evidence_bits": 8.0,
+    "false_budget": 0.1
+   },
+   "tune_worst_recall": 0.6816666666666666,
+   "tune_false": 0.078
+  },
+  "N2|none|0.20": {
+   "cohorts": {
+    "C1 Latin script, standard spellings": {
+     "recall": 0.9888888888888889,
+     "false_per_record": 0.24888888888888885
+    },
+    "C2 Latin script, variant spellings": {
+     "recall": 0.9511111111111111,
+     "false_per_record": 0.1811111111111111
+    },
+    "C3 Arabic-script transliteration": {
+     "recall": 0.96,
+     "false_per_record": 0.1411111111111111
+    },
+    "C4 Sparse records (missing parts, no birth year)": {
+     "recall": 0.7566666666666667,
+     "false_per_record": 0.27999999999999997
+    },
+    "C5 Entry errors (typing slips)": {
+     "recall": 0.9199999999999999,
+     "false_per_record": 0.20333333333333334
+    }
+   },
+   "mean_recall": 0.9153333333333332,
+   "worst_recall": 0.7566666666666667,
+   "gap": 0.23222222222222222,
+   "mean_false_per_record": 0.21088888888888885,
+   "setting": {
+    "normalisation": "N2",
+    "salt": "none",
+    "review": 0.8,
+    "evidence_bits": 8.0,
+    "false_budget": 0.2
+   },
+   "tune_worst_recall": 0.7166666666666667,
+   "tune_false": 0.16999999999999998
+  }
+ }
+}

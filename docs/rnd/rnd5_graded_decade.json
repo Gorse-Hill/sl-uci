@@ -1,0 +1,161 @@
+{
+ "seeds": [
+  11,
+  22,
+  33
+ ],
+ "tune_seeds": [
+  101,
+  102
+ ],
+ "budgets": {
+  "N1|decade|0.10": {
+   "cohorts": {
+    "C1 Latin script, standard spellings": {
+     "recall": 0.9922222222222222,
+     "false_per_record": 0.049999999999999996
+    },
+    "C2 Latin script, variant spellings": {
+     "recall": 0.9211111111111111,
+     "false_per_record": 0.05555555555555556
+    },
+    "C3 Arabic-script transliteration": {
+     "recall": 0.9611111111111111,
+     "false_per_record": 0.06
+    },
+    "C4 Sparse records (missing parts, no birth year)": {
+     "recall": 0.7522222222222222,
+     "false_per_record": 0.12555555555555556
+    },
+    "C5 Entry errors (typing slips)": {
+     "recall": 0.8866666666666667,
+     "false_per_record": 0.061111111111111116
+    }
+   },
+   "mean_recall": 0.9026666666666667,
+   "worst_recall": 0.7522222222222222,
+   "gap": 0.24,
+   "mean_false_per_record": 0.07044444444444445,
+   "setting": {
+    "normalisation": "N1",
+    "salt": "decade",
+    "review": 0.8,
+    "evidence_bits": 8.0,
+    "false_budget": 0.1
+   },
+   "tune_worst_recall": 0.715,
+   "tune_false": 0.06366666666666668
+  },
+  "N1|decade|0.20": {
+   "cohorts": {
+    "C1 Latin script, standard spellings": {
+     "recall": 0.9977777777777778,
+     "false_per_record": 0.08333333333333333
+    },
+    "C2 Latin script, variant spellings": {
+     "recall": 0.9455555555555556,
+     "false_per_record": 0.13444444444444445
+    },
+    "C3 Arabic-script transliteration": {
+     "recall": 0.9788888888888888,
+     "false_per_record": 0.18000000000000002
+    },
+    "C4 Sparse records (missing parts, no birth year)": {
+     "recall": 0.851111111111111,
+     "false_per_record": 0.3433333333333333
+    },
+    "C5 Entry errors (typing slips)": {
+     "recall": 0.9022222222222221,
+     "false_per_record": 0.12111111111111111
+    }
+   },
+   "mean_recall": 0.9351111111111111,
+   "worst_recall": 0.851111111111111,
+   "gap": 0.14666666666666672,
+   "mean_false_per_record": 0.17244444444444446,
+   "setting": {
+    "normalisation": "N1",
+    "salt": "decade",
+    "review": 0.8,
+    "evidence_bits": 6.0,
+    "false_budget": 0.2
+   },
+   "tune_worst_recall": 0.8316666666666667,
+   "tune_false": 0.157
+  },
+  "N2|decade|0.10": {
+   "cohorts": {
+    "C1 Latin script, standard spellings": {
+     "recall": 0.9777777777777777,
+     "false_per_record": 0.07333333333333333
+    },
+    "C2 Latin script, variant spellings": {
+     "recall": 0.91,
+     "false_per_record": 0.06
+    },
+    "C3 Arabic-script transliteration": {
+     "recall": 0.9455555555555556,
+     "false_per_record": 0.07111111111111111
+    },
+    "C4 Sparse records (missing parts, no birth year)": {
+     "recall": 0.7377777777777778,
+     "false_per_record": 0.17555555555555555
+    },
+    "C5 Entry errors (typing slips)": {
+     "recall": 0.778888888888889,
+     "false_per_record": 0.09444444444444444
+    }
+   },
+   "mean_recall": 0.8699999999999999,
+   "worst_recall": 0.7377777777777778,
+   "gap": 0.24,
+   "mean_false_per_record": 0.09488888888888888,
+   "setting": {
+    "normalisation": "N2",
+    "salt": "decade",
+    "review": 0.88,
+    "evidence_bits": 8.0,
+    "false_budget": 0.1
+   },
+   "tune_worst_recall": 0.6816666666666666,
+   "tune_false": 0.07733333333333334
+  },
+  "N2|decade|0.20": {
+   "cohorts": {
+    "C1 Latin script, standard spellings": {
+     "recall": 0.9888888888888889,
+     "false_per_record": 0.2388888888888889
+    },
+    "C2 Latin script, variant spellings": {
+     "recall": 0.9511111111111111,
+     "false_per_record": 0.17333333333333334
+    },
+    "C3 Arabic-script transliteration": {
+     "recall": 0.9577777777777777,
+     "false_per_record": 0.15444444444444447
+    },
+    "C4 Sparse records (missing parts, no birth year)": {
+     "recall": 0.7577777777777778,
+     "false_per_record": 0.2688888888888889
+    },
+    "C5 Entry errors (typing slips)": {
+     "recall": 0.9199999999999999,
+     "false_per_record": 0.19666666666666668
+    }
+   },
+   "mean_recall": 0.9151111111111112,
+   "worst_recall": 0.7577777777777778,
+   "gap": 0.23111111111111116,
+   "mean_false_per_record": 0.20644444444444449,
+   "setting": {
+    "normalisation": "N2",
+    "salt": "decade",
+    "review": 0.8,
+    "evidence_bits": 8.0,
+    "false_budget": 0.2
+   },
+   "tune_worst_recall": 0.7183333333333333,
+   "tune_false": 0.17466666666666666
+  }
+ }
+}

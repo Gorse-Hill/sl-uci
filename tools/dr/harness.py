@@ -279,10 +279,19 @@ def main():
     material = gap > 0.10
     d15 = {"cohorts": cohort, "runs": len(runs), "people_per_cohort": 300, "best": best, "worst": worst, "recall_gap": gap,
            "material_disparity": material, "thresholds": {"review": pprl.REVIEW, "strong": pprl.HIGH}}
+    # round 2 matcher (sluci/linkage.py): rare-part evidence, graded parts, birth-decade salt with probing
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rnd"))
+    import experiment3 as _x3
+    imp_runs = [_x3.score(_x3.rows_for("N1", _cohorts.generate(sd), "decade", graded=True), 0.80, 6.0) for sd in [int(x) for x in a.seeds.split(",")]]
+    imp = _x3.summ(imp_runs)
+    d15["improved_matcher"] = {"setting": {"normalisation": "N1", "salt": "birth decade, probed", "review": 0.80, "evidence_bits": 6.0, "graded": True},
+                               "cohorts": {k: {"recall_at_review": round(v["recall"], 3), "false_candidates_per_record": round(v["false_per_record"], 3)} for k, v in imp["cohorts"].items()},
+                               "mean_recall": round(imp["mean_recall"], 3), "worst_recall": round(imp["worst_recall"], 3), "recall_gap": round(imp["gap"], 3),
+                               "mean_false_per_record": round(imp["mean_false_per_record"], 3)}
     results.append({"id": "DR-15", "scenario": "Matching accuracy assessed across language, script and data-quality cohorts",
                     "expected": "Metrics identify material disparities; limits and remediation documented before any expansion decision",
                     "result": "PASS" if len(cohort) == 5 and all(v["recall_at_review"] is not None for v in cohort.values()) else "FAIL",
-                    "observed": "recall gap between best and worst cohort = %.3f (%s); see cohort table" % (gap, "material" if material else "within 0.10")})
+                    "observed": "recall gap between best and worst cohort = %.3f (%s) with the DR-15 matcher and %.3f with the round 2 matcher; see cohort table" % (gap, "material" if material else "within 0.10", imp["gap"])})
     results.sort(key=lambda r: r["id"])
     with open(os.path.join(a.out, "dr_results.json"), "w") as f:
         json.dump({"results": results, "dr15": d15}, f, indent=1)

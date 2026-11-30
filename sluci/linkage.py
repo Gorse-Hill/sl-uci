@@ -104,3 +104,75 @@ def compare(a, b, review=0.80, high=0.92, year_gap=5):
     """a and b: {"enc": [...], "year": int|None}. Returns (verdict, score)."""
     s, strong_parts = part_score(a["enc"], b["enc"])
     return decide(s, strong_parts, min(len(a["enc"]), len(b["enc"])), a.get("year"), b.get("year"), review, high, year_gap), s
+
+
+# ------------------------------------------------------------ round 2: rare-part weighting and coarse salt
+import math
+from collections import Counter
+
+DECADE_SPAN = range(190, 203)          # birth decades 1900 to 2020
+
+
+def part_freq(records, norm="N1"):
+    """Frequency of each normalised name part in the institution's own register (plaintext, held institution-side)."""
+    f = NORMS[norm]
+    c = Counter()
+    for r in records:
+        for p in set(f(x) for x in r["parts"] if f(x)):
+            c[p] += 1
+    return c, len(records)
+
+
+def weight(part_norm, freq, n):
+    """Information in a part, in bits: rare parts weigh more than common ones."""
+    return max(0.5, math.log2((n + 1) / (freq.get(part_norm, 0) + 1)))
+
+
+def encode_w(parts, norm, freq, n, salt=""):
+    f = NORMS[norm]
+    secret = SECRET + salt.encode()
+    return [(bloom(grams(f(p)), secret=secret), weight(f(p), freq, n)) for p in parts if f(p)]
+
+
+def bucket(year, width=10):
+    return "NA" if not year else str(year // width)
+
+
+def probe_salts(year, width=10):
+    """Salt values a query record tries against a stored record. A missing year tries every decade."""
+    if not year:
+        return ["NA"] + [str(d) for d in DECADE_SPAN]
+    b = year // width
+    out = ["NA", str(b)]
+    if year % width == width - 1:
+        out.append(str(b + 1))
+    if year % width == 0:
+        out.append(str(b - 1))
+    return out
+
+
+def part_score_w(fa, fb, graded=False):
+    """fa, fb: lists of (filter, weight). Weighted mean of best matches over the shorter side, and the evidence in bits from strong parts."""
+    short, long_ = (fa, fb) if len(fa) <= len(fb) else (fb, fa)
+    if not short:
+        return 0.0, 0.0
+    num = den = ev = 0.0
+    for x, w in short:
+        best = max(dice(x, y) for y, _ in long_)
+        num += w * best
+        den += w
+        if graded:
+            ev += w * min(1.0, max(0.0, (best - 0.55) / 0.30))      # a part with one typo still counts for most of its weight
+        elif best >= 0.8:
+            ev += w
+    return num / den, ev
+
+
+def decide_w(score, evidence, ya, yb, review=0.84, e_min=6.0, year_gap=5, year_bits=3.0):
+    if score < review:
+        return "no_candidate"
+    if ya and yb and abs(ya - yb) > year_gap:
+        return "conflict"
+    if ya and yb and abs(ya - yb) <= 1:
+        evidence += year_bits
+    return "review" if evidence >= e_min else "no_candidate"

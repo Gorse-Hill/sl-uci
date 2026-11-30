@@ -1,0 +1,193 @@
+{
+ "results": [
+  {
+   "id": "DR-01",
+   "scenario": "Same institution repeats the same canonical local key under the same key and purpose",
+   "expected": "Same linkage recognised; no new linkage or UCI",
+   "result": "PASS",
+   "observed": "second call outcome=existing, UCI count and linkage count unchanged"
+  },
+  {
+   "id": "DR-02",
+   "scenario": "Two institutions use different HMAC keys for the same synthetic source identity",
+   "expected": "Raw token outputs are not comparable; no match claimed",
+   "result": "PASS",
+   "observed": "tokens differ=True; other institution's token match=False"
+  },
+  {
+   "id": "DR-03",
+   "scenario": "Client presents a valid UCI but the institution has not established a lawful association",
+   "expected": "No automatic linkage; institution reviews first",
+   "result": "PASS",
+   "observed": "link refused with ASSOCIATION_BASIS_MISSING; later match=False"
+  },
+  {
+   "id": "DR-04",
+   "scenario": "Similar names with conflicting stronger evidence (birth year)",
+   "expected": "No automatic match or merge; conflict recorded and routed to review",
+   "result": "PASS",
+   "observed": "verdict=conflict (Dice 0.90); both references still active and unmerged; case 3 open, audit event recorded"
+  },
+  {
+   "id": "DR-05",
+   "scenario": "Cross-institution PPRL finds no candidate within participating coverage",
+   "expected": "Answer states no match within defined coverage, never that no UCI exists anywhere",
+   "result": "PASS",
+   "observed": "outcome=no_match_within_coverage; coverage='caller linkages held under this purpose'"
+  },
+  {
+   "id": "DR-06",
+   "scenario": "PPRL produces an uncertain candidate",
+   "expected": "Candidate goes to manual review; no automatic linkage or adverse decision",
+   "result": "PASS",
+   "observed": "verdict=review (Dice 0.88); linkage count unchanged; match answers unable_to_determine with human_review=True"
+  },
+  {
+   "id": "DR-07",
+   "scenario": "Two different synthetic people produce a false candidate",
+   "expected": "Control prevents auto-merge; case and audit evidence kept",
+   "result": "PASS",
+   "observed": "merged references=0; audit shows case.opened and case.resolved"
+  },
+  {
+   "id": "DR-08",
+   "scenario": "Same synthetic person missed because of data variation",
+   "expected": "Miss counted in the false-negative metric; correction workflow allows a later linkage decision",
+   "result": "PASS",
+   "observed": "PPRL verdict=no_candidate (Dice 0.67), counted as a miss=True; later linkage after institutional review matched"
+  },
+  {
+   "id": "DR-09",
+   "scenario": "Duplicate UCI confirmed after issuance",
+   "expected": "Separate approver decides survivor, retires the other, migrates only validated links, notifies parties, keeps lineage",
+   "result": "PASS",
+   "observed": "approved by a different operator than the opener; one reference retired with merged_into set; 1 linkage(s) migrated and 1 linkage under an inactive purpose left in place; 2 notification(s) queued"
+  },
+  {
+   "id": "DR-10",
+   "scenario": "Case approver attempts to approve a case they opened",
+   "expected": "Action blocked and an audit event created",
+   "result": "PASS",
+   "observed": "opener refused with SELF_APPROVAL_BLOCKED; audit event recorded=True; a different operator resolved it"
+  },
+  {
+   "id": "DR-11",
+   "scenario": "Disputed linkage is queried during review",
+   "expected": "UNABLE_TO_DETERMINE or approved hold response; service fallback stays available",
+   "result": "PASS",
+   "observed": "outcome=unable_to_determine; advisory='Reference is under review. Continue the service through the local process.'"
+  },
+  {
+   "id": "DR-12",
+   "scenario": "Institution exits the scheme after linkages exist",
+   "expected": "Controlled export; access closed; retention and audit duties stay enforceable",
+   "result": "PASS",
+   "observed": "export holds 15 linkages; later request refused (ACCREDITATION_SUSPENDED); 15 linkage records kept under the retention schedule; audit chain verifies=True"
+  },
+  {
+   "id": "DR-13",
+   "scenario": "Key rotation for an institution token key",
+   "expected": "Re-keying keeps valid linkage and auditability without raw local references",
+   "result": "PASS",
+   "observed": "rekeyed=1; new token matches the same UCI; old token no longer matches; rekey audit event recorded; only TK- tokens crossed the boundary"
+  },
+  {
+   "id": "DR-14",
+   "scenario": "Operator attempts cross-institution linkage enumeration",
+   "expected": "Policy denies; no linkage graph or institution list disclosed; event monitored",
+   "result": "PASS",
+   "observed": "denied with ENUMERATION_DENIED; record view returns a count only (linked_institutions=1); audit event recorded"
+  },
+  {
+   "id": "DR-15",
+   "scenario": "Matching accuracy assessed across language, script and data-quality cohorts",
+   "expected": "Metrics identify material disparities; limits and remediation documented before any expansion decision",
+   "result": "PASS",
+   "observed": "recall gap between best and worst cohort = 0.341 (material) with the DR-15 matcher and 0.147 with the round 2 matcher; see cohort table"
+  }
+ ],
+ "dr15": {
+  "cohorts": {
+   "C1 Latin script, standard spellings": {
+    "recall_at_review": 0.924,
+    "missed_true_pairs": 22.667,
+    "false_candidates_per_record": 0.015,
+    "strong_candidate_precision": 0.997,
+    "strong_candidates": 236.667
+   },
+   "C2 Latin script, variant spellings": {
+    "recall_at_review": 0.759,
+    "missed_true_pairs": 72.333,
+    "false_candidates_per_record": 0.05,
+    "strong_candidate_precision": 0.987,
+    "strong_candidates": 132.333
+   },
+   "C3 Arabic-script transliteration": {
+    "recall_at_review": 0.644,
+    "missed_true_pairs": 106.667,
+    "false_candidates_per_record": 0.015,
+    "strong_candidate_precision": 1.0,
+    "strong_candidates": 67.667
+   },
+   "C4 Sparse records (missing parts, no birth year)": {
+    "recall_at_review": 0.583,
+    "missed_true_pairs": 125.0,
+    "false_candidates_per_record": 0.147,
+    "strong_candidate_precision": 0.879,
+    "strong_candidates": 108.0
+   },
+   "C5 Entry errors (typing slips)": {
+    "recall_at_review": 0.72,
+    "missed_true_pairs": 84.0,
+    "false_candidates_per_record": 0.028,
+    "strong_candidate_precision": 0.997,
+    "strong_candidates": 104.333
+   }
+  },
+  "runs": 3,
+  "people_per_cohort": 300,
+  "best": "C1 Latin script, standard spellings",
+  "worst": "C4 Sparse records (missing parts, no birth year)",
+  "recall_gap": 0.341,
+  "material_disparity": true,
+  "thresholds": {
+   "review": 0.78,
+   "strong": 0.92
+  },
+  "improved_matcher": {
+   "setting": {
+    "normalisation": "N1",
+    "salt": "birth decade, probed",
+    "review": 0.8,
+    "evidence_bits": 6.0,
+    "graded": true
+   },
+   "cohorts": {
+    "C1 Latin script, standard spellings": {
+     "recall_at_review": 0.998,
+     "false_candidates_per_record": 0.083
+    },
+    "C2 Latin script, variant spellings": {
+     "recall_at_review": 0.946,
+     "false_candidates_per_record": 0.134
+    },
+    "C3 Arabic-script transliteration": {
+     "recall_at_review": 0.979,
+     "false_candidates_per_record": 0.18
+    },
+    "C4 Sparse records (missing parts, no birth year)": {
+     "recall_at_review": 0.851,
+     "false_candidates_per_record": 0.343
+    },
+    "C5 Entry errors (typing slips)": {
+     "recall_at_review": 0.902,
+     "false_candidates_per_record": 0.121
+    }
+   },
+   "mean_recall": 0.935,
+   "worst_recall": 0.851,
+   "recall_gap": 0.147,
+   "mean_false_per_record": 0.172
+  }
+ }
+}

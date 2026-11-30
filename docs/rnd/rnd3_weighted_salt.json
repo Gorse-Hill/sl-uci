@@ -1,0 +1,309 @@
+{
+ "seeds": [
+  11,
+  22,
+  33
+ ],
+ "tune_seeds": [
+  101,
+  102
+ ],
+ "budgets": {
+  "N1|none|0.10": {
+   "cohorts": {
+    "C1 Latin script, standard spellings": {
+     "recall": 0.9844444444444443,
+     "false_per_record": 0.044444444444444446
+    },
+    "C2 Latin script, variant spellings": {
+     "recall": 0.8677777777777779,
+     "false_per_record": 0.06777777777777778
+    },
+    "C3 Arabic-script transliteration": {
+     "recall": 0.9555555555555556,
+     "false_per_record": 0.07666666666666666
+    },
+    "C4 Sparse records (missing parts, no birth year)": {
+     "recall": 0.79,
+     "false_per_record": 0.2288888888888889
+    },
+    "C5 Entry errors (typing slips)": {
+     "recall": 0.7266666666666667,
+     "false_per_record": 0.07444444444444444
+    }
+   },
+   "mean_recall": 0.8648888888888889,
+   "worst_recall": 0.7266666666666667,
+   "gap": 0.25777777777777766,
+   "mean_false_per_record": 0.09844444444444445,
+   "setting": {
+    "normalisation": "N1",
+    "salt": "none",
+    "review": 0.88,
+    "evidence_bits": 6.0,
+    "false_budget": 0.1
+   },
+   "tune_worst_recall": 0.705,
+   "tune_false": 0.09566666666666666
+  },
+  "N1|none|0.20": {
+   "cohorts": {
+    "C1 Latin script, standard spellings": {
+     "recall": 0.9966666666666667,
+     "false_per_record": 0.08666666666666667
+    },
+    "C2 Latin script, variant spellings": {
+     "recall": 0.9366666666666666,
+     "false_per_record": 0.10888888888888888
+    },
+    "C3 Arabic-script transliteration": {
+     "recall": 0.9766666666666667,
+     "false_per_record": 0.14777777777777776
+    },
+    "C4 Sparse records (missing parts, no birth year)": {
+     "recall": 0.8177777777777777,
+     "false_per_record": 0.3
+    },
+    "C5 Entry errors (typing slips)": {
+     "recall": 0.8788888888888889,
+     "false_per_record": 0.10666666666666667
+    }
+   },
+   "mean_recall": 0.9213333333333333,
+   "worst_recall": 0.8177777777777777,
+   "gap": 0.17888888888888899,
+   "mean_false_per_record": 0.15,
+   "setting": {
+    "normalisation": "N1",
+    "salt": "none",
+    "review": 0.8,
+    "evidence_bits": 6.0,
+    "false_budget": 0.2
+   },
+   "tune_worst_recall": 0.8083333333333333,
+   "tune_false": 0.13333333333333333
+  },
+  "N1|decade|0.10": {
+   "cohorts": {
+    "C1 Latin script, standard spellings": {
+     "recall": 0.9844444444444443,
+     "false_per_record": 0.042222222222222223
+    },
+    "C2 Latin script, variant spellings": {
+     "recall": 0.8622222222222223,
+     "false_per_record": 0.06555555555555555
+    },
+    "C3 Arabic-script transliteration": {
+     "recall": 0.9566666666666667,
+     "false_per_record": 0.07222222222222223
+    },
+    "C4 Sparse records (missing parts, no birth year)": {
+     "recall": 0.7888888888888889,
+     "false_per_record": 0.22222222222222224
+    },
+    "C5 Entry errors (typing slips)": {
+     "recall": 0.7077777777777777,
+     "false_per_record": 0.06777777777777778
+    }
+   },
+   "mean_recall": 0.86,
+   "worst_recall": 0.7077777777777777,
+   "gap": 0.2766666666666666,
+   "mean_false_per_record": 0.094,
+   "setting": {
+    "normalisation": "N1",
+    "salt": "decade",
+    "review": 0.88,
+    "evidence_bits": 6.0,
+    "false_budget": 0.1
+   },
+   "tune_worst_recall": 0.7016666666666667,
+   "tune_false": 0.09266666666666666
+  },
+  "N1|decade|0.20": {
+   "cohorts": {
+    "C1 Latin script, standard spellings": {
+     "recall": 0.9977777777777778,
+     "false_per_record": 0.07888888888888888
+    },
+    "C2 Latin script, variant spellings": {
+     "recall": 0.93,
+     "false_per_record": 0.10333333333333333
+    },
+    "C3 Arabic-script transliteration": {
+     "recall": 0.9755555555555556,
+     "false_per_record": 0.13555555555555557
+    },
+    "C4 Sparse records (missing parts, no birth year)": {
+     "recall": 0.8133333333333334,
+     "false_per_record": 0.29
+    },
+    "C5 Entry errors (typing slips)": {
+     "recall": 0.8811111111111112,
+     "false_per_record": 0.09888888888888887
+    }
+   },
+   "mean_recall": 0.9195555555555556,
+   "worst_recall": 0.8133333333333334,
+   "gap": 0.1844444444444444,
+   "mean_false_per_record": 0.14133333333333334,
+   "setting": {
+    "normalisation": "N1",
+    "salt": "decade",
+    "review": 0.8,
+    "evidence_bits": 6.0,
+    "false_budget": 0.2
+   },
+   "tune_worst_recall": 0.8049999999999999,
+   "tune_false": 0.13466666666666666
+  },
+  "N2|none|0.10": {
+   "cohorts": {
+    "C1 Latin script, standard spellings": {
+     "recall": 0.9844444444444443,
+     "false_per_record": 0.07888888888888888
+    },
+    "C2 Latin script, variant spellings": {
+     "recall": 0.9288888888888889,
+     "false_per_record": 0.07777777777777778
+    },
+    "C3 Arabic-script transliteration": {
+     "recall": 0.9533333333333333,
+     "false_per_record": 0.06777777777777778
+    },
+    "C4 Sparse records (missing parts, no birth year)": {
+     "recall": 0.7388888888888889,
+     "false_per_record": 0.1977777777777778
+    },
+    "C5 Entry errors (typing slips)": {
+     "recall": 0.8477777777777779,
+     "false_per_record": 0.12555555555555556
+    }
+   },
+   "mean_recall": 0.8906666666666666,
+   "worst_recall": 0.7388888888888889,
+   "gap": 0.24555555555555542,
+   "mean_false_per_record": 0.10955555555555556,
+   "setting": {
+    "normalisation": "N2",
+    "salt": "none",
+    "review": 0.84,
+    "evidence_bits": 8.0,
+    "false_budget": 0.1
+   },
+   "tune_worst_recall": 0.6833333333333333,
+   "tune_false": 0.083
+  },
+  "N2|none|0.20": {
+   "cohorts": {
+    "C1 Latin script, standard spellings": {
+     "recall": 0.9866666666666667,
+     "false_per_record": 0.16555555555555557
+    },
+    "C2 Latin script, variant spellings": {
+     "recall": 0.938888888888889,
+     "false_per_record": 0.09777777777777778
+    },
+    "C3 Arabic-script transliteration": {
+     "recall": 0.9555555555555556,
+     "false_per_record": 0.0911111111111111
+    },
+    "C4 Sparse records (missing parts, no birth year)": {
+     "recall": 0.7400000000000001,
+     "false_per_record": 0.21555555555555558
+    },
+    "C5 Entry errors (typing slips)": {
+     "recall": 0.8811111111111112,
+     "false_per_record": 0.1511111111111111
+    }
+   },
+   "mean_recall": 0.9004444444444445,
+   "worst_recall": 0.7400000000000001,
+   "gap": 0.2466666666666666,
+   "mean_false_per_record": 0.14422222222222222,
+   "setting": {
+    "normalisation": "N2",
+    "salt": "none",
+    "review": 0.8,
+    "evidence_bits": 8.0,
+    "false_budget": 0.2
+   },
+   "tune_worst_recall": 0.6833333333333333,
+   "tune_false": 0.10366666666666666
+  },
+  "N2|decade|0.10": {
+   "cohorts": {
+    "C1 Latin script, standard spellings": {
+     "recall": 0.9844444444444443,
+     "false_per_record": 0.08222222222222222
+    },
+    "C2 Latin script, variant spellings": {
+     "recall": 0.9288888888888889,
+     "false_per_record": 0.07888888888888888
+    },
+    "C3 Arabic-script transliteration": {
+     "recall": 0.9544444444444444,
+     "false_per_record": 0.06888888888888889
+    },
+    "C4 Sparse records (missing parts, no birth year)": {
+     "recall": 0.7377777777777778,
+     "false_per_record": 0.19000000000000003
+    },
+    "C5 Entry errors (typing slips)": {
+     "recall": 0.8466666666666667,
+     "false_per_record": 0.11888888888888889
+    }
+   },
+   "mean_recall": 0.8904444444444444,
+   "worst_recall": 0.7377777777777778,
+   "gap": 0.2466666666666666,
+   "mean_false_per_record": 0.10777777777777779,
+   "setting": {
+    "normalisation": "N2",
+    "salt": "decade",
+    "review": 0.84,
+    "evidence_bits": 8.0,
+    "false_budget": 0.1
+   },
+   "tune_worst_recall": 0.6883333333333332,
+   "tune_false": 0.085
+  },
+  "N2|decade|0.20": {
+   "cohorts": {
+    "C1 Latin script, standard spellings": {
+     "recall": 0.9855555555555555,
+     "false_per_record": 0.09333333333333334
+    },
+    "C2 Latin script, variant spellings": {
+     "recall": 0.9322222222222223,
+     "false_per_record": 0.14555555555555555
+    },
+    "C3 Arabic-script transliteration": {
+     "recall": 0.9611111111111111,
+     "false_per_record": 0.10777777777777779
+    },
+    "C4 Sparse records (missing parts, no birth year)": {
+     "recall": 0.8333333333333334,
+     "false_per_record": 0.4255555555555555
+    },
+    "C5 Entry errors (typing slips)": {
+     "recall": 0.7944444444444444,
+     "false_per_record": 0.15444444444444444
+    }
+   },
+   "mean_recall": 0.9013333333333333,
+   "worst_recall": 0.7944444444444444,
+   "gap": 0.19111111111111112,
+   "mean_false_per_record": 0.18533333333333332,
+   "setting": {
+    "normalisation": "N2",
+    "salt": "decade",
+    "review": 0.88,
+    "evidence_bits": 6.0,
+    "false_budget": 0.2
+   },
+   "tune_worst_recall": 0.7933333333333333,
+   "tune_false": 0.199
+  }
+ }
+}
