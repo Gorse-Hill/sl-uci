@@ -1,0 +1,16 @@
+{
+ "plain": {
+  "records": 271.0,
+  "distinct_filters": 127.0,
+  "distinct_names": 127.33333333333333,
+  "guessed": 0.9133089133089133,
+  "top_filter_share": 0.07620910802024398
+ },
+ "salted_by_birth_year": {
+  "records": 271.0,
+  "distinct_filters": 262.3333333333333,
+  "distinct_names": 127.33333333333333,
+  "guessed": 0.006141050421493225,
+  "top_filter_share": 0.008619499161207552
+ }
+}

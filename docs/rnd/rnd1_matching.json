@@ -1,0 +1,197 @@
+{
+ "seeds": [
+  11,
+  22,
+  33
+ ],
+ "baseline: harness v0.4, record-level Bloom": {
+  "cohorts": {
+   "C1 Latin script, standard spellings": {
+    "recall": 0.9244444444444445,
+    "false_per_record": 0.015555555555555557,
+    "strong_precision": 0.9971751412429378
+   },
+   "C2 Latin script, variant spellings": {
+    "recall": 0.7588888888888888,
+    "false_per_record": 0.049999999999999996,
+    "strong_precision": 0.987105907560453
+   },
+   "C3 Arabic-script transliteration": {
+    "recall": 0.6444444444444445,
+    "false_per_record": 0.015555555555555557,
+    "strong_precision": 1.0
+   },
+   "C4 Sparse records (missing parts, no birth year)": {
+    "recall": 0.5833333333333334,
+    "false_per_record": 0.14666666666666667,
+    "strong_precision": 0.879029444793998
+   },
+   "C5 Entry errors (typing slips)": {
+    "recall": 0.7200000000000001,
+    "false_per_record": 0.02777777777777778,
+    "strong_precision": 0.9969969969969971
+   }
+  },
+  "mean_recall": 0.7262222222222222,
+  "worst_recall": 0.5833333333333334,
+  "best_recall": 0.9244444444444445,
+  "gap": 0.34111111111111114,
+  "mean_false_per_record": 0.05111111111111111
+ },
+ "A  part-level, N1, plain score, review 0.88": {
+  "cohorts": {
+   "C1 Latin script, standard spellings": {
+    "recall": 0.991111111111111,
+    "false_per_record": 0.062222222222222213,
+    "strong_precision": 0.9464019756282571
+   },
+   "C2 Latin script, variant spellings": {
+    "recall": 0.88,
+    "false_per_record": 0.22,
+    "strong_precision": 0.8315215525527999
+   },
+   "C3 Arabic-script transliteration": {
+    "recall": 0.9755555555555556,
+    "false_per_record": 0.18444444444444444,
+    "strong_precision": 0.8544273117619192
+   },
+   "C4 Sparse records (missing parts, no birth year)": {
+    "recall": 0.8688888888888888,
+    "false_per_record": 1.4133333333333333,
+    "strong_precision": 0.6701255139352273
+   },
+   "C5 Entry errors (typing slips)": {
+    "recall": 0.7577777777777778,
+    "false_per_record": 0.10111111111111111,
+    "strong_precision": 0.8873693690253434
+   }
+  },
+  "mean_recall": 0.8946666666666667,
+  "worst_recall": 0.7577777777777778,
+  "best_recall": 0.991111111111111,
+  "gap": 0.23333333333333328,
+  "mean_false_per_record": 0.3962222222222222,
+  "setting": {
+   "normalisation": "N1",
+   "review": 0.88,
+   "rule": "plain"
+  }
+ },
+ "B  part-level, N1, two-part evidence, review 0.84": {
+  "cohorts": {
+   "C1 Latin script, standard spellings": {
+    "recall": 0.991111111111111,
+    "false_per_record": 0.07666666666666667,
+    "strong_precision": 0.9464019756282571
+   },
+   "C2 Latin script, variant spellings": {
+    "recall": 0.8766666666666666,
+    "false_per_record": 0.1811111111111111,
+    "strong_precision": 0.8315215525527999
+   },
+   "C3 Arabic-script transliteration": {
+    "recall": 0.9755555555555556,
+    "false_per_record": 0.1722222222222222,
+    "strong_precision": 0.8544273117619192
+   },
+   "C4 Sparse records (missing parts, no birth year)": {
+    "recall": 0.7477777777777778,
+    "false_per_record": 0.36000000000000004,
+    "strong_precision": 0.6701255139352273
+   },
+   "C5 Entry errors (typing slips)": {
+    "recall": 0.7777777777777778,
+    "false_per_record": 0.09000000000000001,
+    "strong_precision": 0.8873693690253434
+   }
+  },
+  "mean_recall": 0.8737777777777778,
+  "worst_recall": 0.7477777777777778,
+  "best_recall": 0.991111111111111,
+  "gap": 0.2433333333333333,
+  "mean_false_per_record": 0.176,
+  "setting": {
+   "normalisation": "N1",
+   "review": 0.84,
+   "rule": "pairs"
+  }
+ },
+ "C  part-level, N2, plain score, review 0.88": {
+  "cohorts": {
+   "C1 Latin script, standard spellings": {
+    "recall": 0.9944444444444445,
+    "false_per_record": 0.13999999999999999,
+    "strong_precision": 0.9363026231343793
+   },
+   "C2 Latin script, variant spellings": {
+    "recall": 0.9533333333333333,
+    "false_per_record": 0.43111111111111117,
+    "strong_precision": 0.7932959027343042
+   },
+   "C3 Arabic-script transliteration": {
+    "recall": 0.9766666666666666,
+    "false_per_record": 0.3433333333333333,
+    "strong_precision": 0.8028987813834361
+   },
+   "C4 Sparse records (missing parts, no birth year)": {
+    "recall": 0.9166666666666666,
+    "false_per_record": 1.9555555555555557,
+    "strong_precision": 0.6097476434978367
+   },
+   "C5 Entry errors (typing slips)": {
+    "recall": 0.8277777777777778,
+    "false_per_record": 0.23444444444444446,
+    "strong_precision": 0.8151509589996282
+   }
+  },
+  "mean_recall": 0.9337777777777777,
+  "worst_recall": 0.8277777777777778,
+  "best_recall": 0.9944444444444445,
+  "gap": 0.16666666666666663,
+  "mean_false_per_record": 0.6208888888888889,
+  "setting": {
+   "normalisation": "N2",
+   "review": 0.88,
+   "rule": "plain"
+  }
+ },
+ "D  part-level, N2, two-part evidence, review 0.88": {
+  "cohorts": {
+   "C1 Latin script, standard spellings": {
+    "recall": 0.9933333333333333,
+    "false_per_record": 0.13444444444444445,
+    "strong_precision": 0.9363026231343793
+   },
+   "C2 Latin script, variant spellings": {
+    "recall": 0.9400000000000001,
+    "false_per_record": 0.37000000000000005,
+    "strong_precision": 0.7932959027343042
+   },
+   "C3 Arabic-script transliteration": {
+    "recall": 0.9722222222222222,
+    "false_per_record": 0.30666666666666664,
+    "strong_precision": 0.8028987813834361
+   },
+   "C4 Sparse records (missing parts, no birth year)": {
+    "recall": 0.8033333333333333,
+    "false_per_record": 0.6288888888888889,
+    "strong_precision": 0.6097476434978367
+   },
+   "C5 Entry errors (typing slips)": {
+    "recall": 0.8011111111111111,
+    "false_per_record": 0.2111111111111111,
+    "strong_precision": 0.8151509589996282
+   }
+  },
+  "mean_recall": 0.9019999999999999,
+  "worst_recall": 0.8011111111111111,
+  "best_recall": 0.9933333333333333,
+  "gap": 0.19222222222222218,
+  "mean_false_per_record": 0.33022222222222225,
+  "setting": {
+   "normalisation": "N2",
+   "review": 0.88,
+   "rule": "pairs"
+  }
+ }
+}
