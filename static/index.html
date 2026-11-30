@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SL-UCI Operator Dashboard</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="banner">Controlled prototype. Synthetic data only. Demo sign-in is on; the operator key is loaded from the local demo file.</div>
+<header class="top">
+  <img src="/static/logo-full.png" alt="SL-UCI Somaliland Unique Client Identifier">
+  <nav id="nav"></nav>
+  <div class="who"><b>AO</b><span>Accountable<br>Officer</span></div>
+</header>
+<div id="hero" class="hero"><h1>SL-UCI Operator Dashboard</h1><p id="sub">Client Reference Service &middot; Controlled Design</p></div>
+<div class="wrap" id="view"></div>
+<script src="/static/sluci.js"></script>
+<script>
+const TABS = ["Dashboard", "Requests", "Cases", "Audit", "Reports"];
+let creds = null, tab = "Dashboard";
+const op = (m, p, b) => signedFetch(creds.operator, m, p, b);
+const ovs = (m, p, b) => signedFetch(creds.oversight, m, p, b);
+const view = document.getElementById("view");
+
+function buildNav() {
+  const nav = document.getElementById("nav");
+  nav.replaceChildren(...TABS.map((t) => el("button", { class: t === tab ? "on" : "", onclick: () => { tab = t; buildNav(); render(); } }, t)));
+}
+function kpi(cls, icon, value, label, sub) {
+  return el("div", { class: "kpi " + cls }, el("div", { class: "ic" }, icon),
+    el("div", {}, el("b", {}, value), el("small", {}, label), sub ? el("br") : null, sub ? el("small", {}, sub) : null));
+}
+function reqTable(rows) {
+  return el("table", {}, el("tr", {}, ["Time", "Institution", "Request Type", "Result"].map((h) => el("th", {}, h))),
+    rows.map((r) => el("tr", {}, el("td", {}, clock(r.ts)), el("td", {}, r.institution), el("td", {}, r.operation[0].toUpperCase() + r.operation.slice(1).replace("_", " ")),
+      el("td", {}, resultPill(r.result)))));
+}
+
+async function renderDashboard() {
+  const [s, rq, sys] = await Promise.all([op("GET", "/api/v1/admin/stats"), op("GET", "/api/v1/admin/requests?limit=6"), op("GET", "/api/v1/admin/system")]);
+  document.getElementById("sub").textContent = "Client Reference Service · Controlled Design (v" + s.data.version + ")";
+  const st = s.data;
+  const recordBox = el("div", { id: "rec" }, el("p", { class: "note" }, "Enter a UCI to see its authorised view."));
+  const q = el("input", { placeholder: "SL-UCI-XXXX-XXXX-XXXX-XXXX-XXXX-X", class: "mono" });
+  view.replaceChildren(
+    el("div", { class: "kpis" },
+      kpi("k1", "\u{1F465}", st.ucis_issued.toLocaleString(), "UCIs Issued", "(Synthetic data)"),
+      kpi("k2", "⇄", st.match_requests.toLocaleString(), "Match Requests"),
+      kpi("k3", "\u{1F4C4}", st.open_cases.toLocaleString(), "Cases Open"),
+      kpi("k4", "✔", st.request_success_24h + "%", "Request success (24h)")),
+    el("div", { class: "grid" },
+      el("div", { class: "card" }, el("h3", {}, "Recent Requests", el("a", { href: "#", onclick: (e) => { e.preventDefault(); tab = "Requests"; buildNav(); render(); } }, "View All →")), reqTable(rq.data)),
+      el("div", { class: "card" }, el("h3", {}, "System Status"),
+        el("div", { class: "status" }, sys.data.map((x) => el("div", {}, el("span", {}, el("i", { class: "dot" + (x.state === "Operational" ? "" : " att") }), x.name), pill(x.state, x.state === "Operational" ? "ok" : "warn")))))),
+    el("div", { class: "three" },
+      el("div", { class: "card" }, el("h3", {}, "How SL-UCI Works (High Level)"),
+        el("div", { class: "flow" },
+          el("div", { class: "st" }, el("div", { class: "big" }, "\u{1F3E2}"), el("b", {}, "Accredited Institution"), el("div", { class: "note" }, "e.g. Health, Education")), el("span", { class: "ar" }, "→"),
+          el("div", { class: "st" }, el("div", { class: "big" }, "⚙"), el("b", {}, "Secure Request"), el("div", { class: "note" }, "Local token + purpose")), el("span", { class: "ar" }, "→"),
+          el("div", { class: "st" }, el("div", { class: "big" }, "\u{1F5C2}"), el("b", {}, "SL-UCI Reference Service"), el("div", { class: "note" }, "Assign · Match · Validate")), el("span", { class: "ar" }, "→"),
+          el("div", { class: "st" }, el("div", { class: "big" }, "\u{1F4DC}"), el("b", {}, "Audit & Oversight"), el("div", { class: "note" }, "Signed, independent")))),
+      el("div", { class: "card" }, el("h3", {}, "UCI Record ", el("span", { class: "note" }, "(Authorised View)")),
+        el("div", { class: "row" }, q, el("button", { class: "btn fit", onclick: async () => {
+          const r = await op("GET", "/api/v1/admin/uci/" + encodeURIComponent(q.value.trim()));
+          if (!r.ok) { recordBox.replaceChildren(el("div", { class: "err" }, r.data.error.message)); return; }
+          const d = r.data;
+          recordBox.replaceChildren(el("div", { class: "row" }, el("b", { class: "mono" }, d.uci), pill(d.status, d.status === "active" ? "ok" : "warn")),
+            el("dl", {}, el("dt", {}, "Profile Version:"), el("dd", {}, d.profile), el("dt", {}, "Created:"), el("dd", {}, d.created.slice(0, 16).replace("T", " ")),
+              el("dt", {}, "Last Updated:"), el("dd", {}, d.updated.slice(0, 16).replace("T", " ")), el("dt", {}, "Linked Institutions:"), el("dd", {}, d.linked_institutions + " (authorised view)"),
+              el("dt", {}, "Hold:"), el("dd", {}, d.hold ? "Yes (case open)" : "No")));
+        } }, "View")), recordBox),
+      el("div", { class: "card", style: "background:#0d1b2e;color:#d8e6ff" }, el("h3", {}, "API (Example)"),
+        el("pre", { class: "code", style: "background:transparent;padding:0" },
+          'POST /api/v1/match\nX-Key-Id: ins_moh001\nX-Timestamp / X-Nonce / X-Signature\n\n{\n  "purpose": "social_protection_matching",\n  "token": "TK-8F4D2A..."\n}'))));
+}
+
+async function renderRequests() {
+  const r = await op("GET", "/api/v1/admin/requests?limit=100");
+  view.replaceChildren(el("div", { class: "card" }, el("h3", {}, "Requests (latest 100)"),
+    el("table", {}, el("tr", {}, ["Time", "Institution", "Operation", "Purpose", "Result"].map((h) => el("th", {}, h))),
+      r.data.map((x) => el("tr", {}, el("td", {}, x.ts.slice(0, 19).replace("T", " ")), el("td", {}, x.institution), el("td", {}, x.operation), el("td", {}, x.purpose || ""), el("td", {}, resultPill(x.result)))))));
+}
+
+async function renderCases() {
+  const r = await op("GET", "/api/v1/admin/cases");
+  const act = (id, body) => async () => {
+    const x = await op("POST", "/api/v1/admin/cases/" + id + "/resolve", body);
+    if (!x.ok) alert(x.data.error.message);
+    else if (x.data.status === "awaiting_second_review") {
+      const y = await signedFetch(creds.operator2, "POST", "/api/v1/admin/cases/" + id + "/resolve", body);
+      alert("Survivor " + x.data.survivor + " (" + x.data.survivor_basis + "). Second reviewer: " + (y.ok ? "approved, merge applied" : y.data.error.message));
+    }
+    render();
+  };
+  view.replaceChildren(el("div", { class: "card" }, el("h3", {}, "Correction, dispute and duplicate cases"),
+    el("table", {}, el("tr", {}, ["#", "Kind", "UCI", "Detail", "Status", "Actions"].map((h) => el("th", {}, h))),
+      r.data.map((c) => el("tr", {}, el("td", {}, c.id), el("td", {}, c.kind), el("td", { class: "mono" }, c.uci), el("td", {}, c.detail),
+        el("td", {}, pill(c.status, c.status === "open" ? "warn" : "grey")),
+        el("td", {}, c.status === "open" ? el("span", { class: "row" },
+          el("button", { class: "btn sm sec fit", onclick: act(c.id, { action: "no_change", note: "Reviewed" }) }, "Close, no change"),
+          c.kind === "duplicate" ? el("button", { class: "btn sm fit", onclick: act(c.id, { action: "merge" }) }, "Merge") : null) :
+          (c.resolution && JSON.parse(c.resolution).action === "merge" && c.status === "closed" ? el("button", { class: "btn sm sec fit", onclick: async () => { await op("POST", "/api/v1/admin/cases/" + c.id + "/rollback"); render(); } }, "Roll back merge") : ""))))),
+    r.data.length ? null : el("p", { class: "note" }, "No cases.")));
+}
+
+async function renderAudit() {
+  const r = await op("GET", "/api/v1/admin/audit?limit=60");
+  const out = el("div", { id: "vr", class: "note" }, "Run the independent check to compare signatures, hash chain, sequence numbers, the second store and anchors.");
+  view.replaceChildren(
+    el("div", { class: "card" }, el("h3", {}, "Integrity check", el("button", { class: "btn sm", onclick: async () => {
+      const v = await ovs("GET", "/api/v1/oversight/verify");
+      const d = v.data;
+      out.replaceChildren(el("div", { class: "row" }, pill(d.ok ? "All checks pass" : "Attention", d.ok ? "ok" : "bad"), el("span", {}, d.events + " events, head #" + d.head_seq)),
+        el("dl", {}, el("dt", {}, "Authentic:"), el("dd", {}, String(d.authentic)), el("dt", {}, "Chain intact:"), el("dd", {}, String(d.chain_intact)),
+          el("dt", {}, "Sequence gaps:"), el("dd", {}, d.sequence_gaps.length + ""), el("dt", {}, "Second store missing:"), el("dd", {}, d.mirror_missing.length + ""),
+          el("dt", {}, "Anchors checked:"), el("dd", {}, d.anchors_checked + "")));
+    } }, "Verify")), out),
+    el("div", { class: "card" }, el("h3", {}, "Audit events (latest 60)"),
+      el("table", {}, el("tr", {}, ["#", "Time", "Actor", "Operation", "Subject", "Hash"].map((h) => el("th", {}, h))),
+        r.data.slice().reverse().map((e) => el("tr", {}, el("td", {}, e.seq), el("td", {}, e.ts.slice(0, 19).replace("T", " ")), el("td", {}, e.actor), el("td", {}, e.operation),
+          el("td", { class: "mono" }, e.subject), el("td", { class: "mono" }, e.hash.slice(0, 10) + "…"))))));
+}
+
+async function renderReports() {
+  const [s, inst, pur] = await Promise.all([op("GET", "/api/v1/admin/stats"), op("GET", "/api/v1/admin/institutions"), op("GET", "/api/v1/admin/purposes")]);
+  view.replaceChildren(
+    el("div", { class: "card" }, el("h3", {}, "UCIs by lifecycle status"),
+      el("table", {}, el("tr", {}, el("th", {}, "Status"), el("th", {}, "Count")), Object.entries(s.data.by_status).map(([k, v]) => el("tr", {}, el("td", {}, k), el("td", {}, v))))),
+    el("div", { class: "card" }, el("h3", {}, "Accredited institutions"),
+      el("table", {}, el("tr", {}, ["ID", "Name", "Operations", "Purposes", "Until", "Status", ""].map((h) => el("th", {}, h))),
+        inst.data.map((i) => el("tr", {}, el("td", {}, i.id), el("td", {}, i.name), el("td", {}, i.operations.join(", ")), el("td", {}, i.purposes.join(", ")), el("td", {}, i.accredited_until),
+          el("td", {}, pill(i.status, i.status === "active" ? "ok" : "bad")),
+          el("td", {}, el("button", { class: "btn sm sec", onclick: async () => { await op("POST", "/api/v1/admin/institutions/" + i.id + "/status", { status: i.status === "active" ? "suspended" : "active" }); render(); } }, i.status === "active" ? "Suspend" : "Reinstate")))))),
+    el("div", { class: "card" }, el("h3", {}, "Purpose catalogue"),
+      el("table", {}, el("tr", {}, ["Code", "v", "Title", "Operations", "Provisional UCIs", "Reference"].map((h) => el("th", {}, h))),
+        pur.data.map((p) => el("tr", {}, el("td", { class: "mono" }, p.code), el("td", {}, p.version), el("td", {}, p.title), el("td", {}, p.operations.join(", ")), el("td", {}, p.provisional_allowed ? "Yes" : "No"), el("td", {}, p.legal_ref))))));
+}
+
+async function render() {
+  try {
+    ({ Dashboard: renderDashboard, Requests: renderRequests, Cases: renderCases, Audit: renderAudit, Reports: renderReports })[tab]();
+  } catch (e) { view.replaceChildren(el("div", { class: "err" }, String(e))); }
+}
+(async () => {
+  creds = await loadDemoCreds();
+  if (!creds) { view.replaceChildren(el("div", { class: "card" }, "Demo credentials are not available. Start the server with SLUCI_DEMO=1.")); return; }
+  buildNav(); render();
+})();
+</script>
+</body>
+</html>

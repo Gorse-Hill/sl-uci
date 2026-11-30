@@ -1,0 +1,468 @@
+openapi: 3.1.0
+info:
+  title: SL-UCI Client Reference Service API
+  version: 0.4.0
+  summary: Opaque client reference service for Somaliland institutions, prototype contract.
+  description: |
+    SL-UCI issues an opaque, random record reference. It is not a national ID, a credential or a biometric.
+    Institutions send keyed tokens made inside the institution, never raw local references or personal attributes.
+
+    Every request outside the public endpoints carries four signed headers:
+    `X-Key-Id`, `X-Timestamp` (Unix seconds), `X-Nonce` (single use) and `X-Signature`, which is
+    `HMAC-SHA256(secret, METHOD + "\n" + path_with_query + "\n" + timestamp + "\n" + nonce + "\n" + sha256_hex(body))`.
+    Tokens are `TK-` plus 32 uppercase hex characters, made with an HMAC under a per-purpose key derived from the institution key.
+  license:
+    name: Prototype, synthetic data only
+    identifier: LicenseRef-Prototype
+servers:
+  - url: http://127.0.0.1:5000
+    description: Local prototype
+tags:
+  - name: Public
+  - name: Institution
+  - name: Operator
+  - name: Oversight
+security:
+  - hmacSigned: []
+paths:
+  /api/v1/health:
+    get:
+      tags: [Public]
+      summary: Service status and active identifier profile
+      security: []
+      operationId: health
+      responses:
+        "200": {description: Service is up, content: {application/json: {schema: {$ref: "#/components/schemas/Health"}}}}
+  /api/v1/audit/public-key:
+    get:
+      tags: [Public]
+      summary: Ed25519 public key for audit verification
+      security: []
+      operationId: auditPublicKey
+      responses:
+        "200": {description: Public key, content: {application/json: {schema: {$ref: "#/components/schemas/PublicKey"}}}}
+  /api/v1/assign:
+    post:
+      tags: [Institution]
+      summary: Issue a UCI for a token, or return the existing one
+      description: Issuing a new UCI records `local_duplicate_check_completed`. It states that the institution's own check ran. It does not show that no UCI exists elsewhere.
+      operationId: assign
+      parameters: [{$ref: "#/components/parameters/IdempotencyKey"}]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: "#/components/schemas/AssignRequest"}}}
+      responses:
+        "200": {description: Issued or existing, content: {application/json: {schema: {$ref: "#/components/schemas/AssignResponse"}}}}
+        "4XX": {$ref: "#/components/responses/Error"}
+  /api/v1/match:
+    post:
+      tags: [Institution]
+      summary: Look up the UCI linked to a token
+      description: The answer covers linkages the caller holds under the purpose. A person reviews any match before an adverse use.
+      operationId: match
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: "#/components/schemas/MatchRequest"}}}
+      responses:
+        "200": {description: Match outcome, content: {application/json: {schema: {$ref: "#/components/schemas/MatchResponse"}}}}
+        "4XX": {$ref: "#/components/responses/Error"}
+  /api/v1/link:
+    post:
+      tags: [Institution]
+      summary: Link a token to an existing UCI
+      description: A valid UCI alone does not create a linkage. The request states the `association_basis` the institution established.
+      operationId: link
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: "#/components/schemas/LinkRequest"}}}
+      responses:
+        "200": {description: Linked, content: {application/json: {schema: {$ref: "#/components/schemas/LinkResponse"}}}}
+        "4XX": {$ref: "#/components/responses/Error"}
+  /api/v1/validate:
+    post:
+      tags: [Institution]
+      summary: Check a UCI
+      description: Inside the caller's own linkage the answer carries status and profile. Outside it, unknown, retired and suspended references return the same coarse answer.
+      operationId: validate
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: "#/components/schemas/ValidateRequest"}}}
+      responses:
+        "200": {description: Validation answer, content: {application/json: {schema: {$ref: "#/components/schemas/ValidateResponse"}}}}
+        "4XX": {$ref: "#/components/responses/Error"}
+  /api/v1/cases:
+    post:
+      tags: [Institution]
+      summary: Open a correction, dispute or duplicate case
+      operationId: openCase
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: "#/components/schemas/CaseOpenRequest"}}}
+      responses:
+        "201": {description: Case opened, content: {application/json: {schema: {$ref: "#/components/schemas/CaseOpened"}}}}
+        "4XX": {$ref: "#/components/responses/Error"}
+  /api/v1/rekey:
+    post:
+      tags: [Institution]
+      summary: Replace tokens after a key rotation
+      description: The institution sends old and new tokens in pairs. Raw local references stay inside the institution.
+      operationId: rekey
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: "#/components/schemas/RekeyRequest"}}}
+      responses:
+        "200": {description: Counts, content: {application/json: {schema: {$ref: "#/components/schemas/RekeyResponse"}}}}
+        "4XX": {$ref: "#/components/responses/Error"}
+  /api/v1/notifications:
+    get:
+      tags: [Institution]
+      summary: Unread notices, such as a merge affecting linkages the caller holds
+      operationId: notifications
+      responses:
+        "200": {description: Unread notices, content: {application/json: {schema: {$ref: "#/components/schemas/Notifications"}}}}
+        "4XX": {$ref: "#/components/responses/Error"}
+  /api/v1/admin/stats:
+    get:
+      tags: [Operator]
+      summary: Dashboard figures
+      operationId: adminStats
+      responses:
+        "200": {description: Figures, content: {application/json: {schema: {$ref: "#/components/schemas/Stats"}}}}
+        "4XX": {$ref: "#/components/responses/Error"}
+  /api/v1/admin/requests:
+    get:
+      tags: [Operator]
+      summary: Recent requests
+      operationId: adminRequests
+      parameters: [{name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 200}}]
+      responses:
+        "200": {description: Requests, content: {application/json: {schema: {type: array, items: {$ref: "#/components/schemas/RequestRow"}}}}}
+        "4XX": {$ref: "#/components/responses/Error"}
+  /api/v1/admin/cases:
+    get:
+      tags: [Operator]
+      summary: Cases
+      operationId: adminCases
+      parameters: [{name: status, in: query, schema: {type: string, enum: [open, closed, rolled_back]}}]
+      responses:
+        "200": {description: Cases, content: {application/json: {schema: {type: array, items: {$ref: "#/components/schemas/CaseRow"}}}}}
+        "4XX": {$ref: "#/components/responses/Error"}
+    post:
+      tags: [Operator]
+      summary: Open a case as an operator
+      operationId: adminOpenCase
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: "#/components/schemas/CaseOpenRequest"}}}
+      responses:
+        "201": {description: Case opened, content: {application/json: {schema: {$ref: "#/components/schemas/CaseOpened"}}}}
+        "4XX": {$ref: "#/components/responses/Error"}
+  /api/v1/admin/cases/{id}/resolve:
+    post:
+      tags: [Operator]
+      summary: Resolve a case
+      description: The person who opened a case does not decide it. A merge applies the survivor rule and, for a higher-risk merge, waits for a second reviewer.
+      operationId: adminResolveCase
+      parameters: [{$ref: "#/components/parameters/CaseId"}]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: "#/components/schemas/ResolveRequest"}}}
+      responses:
+        "200": {description: Closed, or waiting for the second reviewer, content: {application/json: {schema: {oneOf: [{$ref: "#/components/schemas/ResolveResponse"}, {$ref: "#/components/schemas/AwaitingSecondReview"}]}}}}
+        "4XX": {$ref: "#/components/responses/Error"}
+  /api/v1/admin/cases/{id}/rollback:
+    post:
+      tags: [Operator]
+      summary: Roll back a merge inside the dispute window
+      operationId: adminRollbackCase
+      parameters: [{$ref: "#/components/parameters/CaseId"}]
+      responses:
+        "200": {description: Rolled back, content: {application/json: {schema: {$ref: "#/components/schemas/RollbackResponse"}}}}
+        "4XX": {$ref: "#/components/responses/Error"}
+  /api/v1/admin/institutions:
+    get:
+      tags: [Operator]
+      summary: Accredited institutions
+      operationId: adminInstitutions
+      responses:
+        "200": {description: Institutions, content: {application/json: {schema: {type: array, items: {$ref: "#/components/schemas/Institution"}}}}}
+        "4XX": {$ref: "#/components/responses/Error"}
+  /api/v1/admin/institutions/{iid}/status:
+    post:
+      tags: [Operator]
+      summary: Suspend or reinstate an institution
+      operationId: adminInstitutionStatus
+      parameters: [{$ref: "#/components/parameters/InstitutionId"}]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {type: object, additionalProperties: false, required: [status], properties: {status: {type: string, enum: [active, suspended]}}}}}
+      responses:
+        "200": {description: Updated, content: {application/json: {schema: {type: object, required: [institution, status], properties: {institution: {type: string}, status: {type: string}}}}}}
+        "4XX": {$ref: "#/components/responses/Error"}
+  /api/v1/admin/institutions/{iid}/exit:
+    post:
+      tags: [Operator]
+      summary: Close an institution's access and return its controlled export
+      operationId: adminInstitutionExit
+      parameters: [{$ref: "#/components/parameters/InstitutionId"}]
+      responses:
+        "200": {description: Export, content: {application/json: {schema: {$ref: "#/components/schemas/ExitResponse"}}}}
+        "4XX": {$ref: "#/components/responses/Error"}
+  /api/v1/admin/linkages:
+    get:
+      tags: [Operator]
+      summary: Linkage enumeration, always denied and audited
+      operationId: adminLinkages
+      responses:
+        "403": {$ref: "#/components/responses/Error"}
+  /api/v1/admin/purposes:
+    get:
+      tags: [Operator]
+      summary: Purpose catalogue
+      operationId: adminPurposes
+      responses:
+        "200": {description: Purposes, content: {application/json: {schema: {type: array, items: {$ref: "#/components/schemas/Purpose"}}}}}
+        "4XX": {$ref: "#/components/responses/Error"}
+  /api/v1/admin/system:
+    get:
+      tags: [Operator]
+      summary: Component status
+      operationId: adminSystem
+      responses:
+        "200": {description: Components, content: {application/json: {schema: {type: array, items: {type: object, required: [name, state], properties: {name: {type: string}, state: {type: string}}}}}}}
+        "4XX": {$ref: "#/components/responses/Error"}
+  /api/v1/admin/audit:
+    get:
+      tags: [Operator]
+      summary: Audit events
+      operationId: adminAudit
+      parameters: [{name: after, in: query, schema: {type: integer, minimum: 0}}, {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 500}}]
+      responses:
+        "200": {description: Events, content: {application/json: {schema: {type: array, items: {$ref: "#/components/schemas/AuditEvent"}}}}}
+        "4XX": {$ref: "#/components/responses/Error"}
+  /api/v1/admin/uci/{uci}:
+    get:
+      tags: [Operator]
+      summary: Record view with linkage counts only
+      operationId: adminUci
+      parameters: [{$ref: "#/components/parameters/Uci"}]
+      responses:
+        "200": {description: Record, content: {application/json: {schema: {$ref: "#/components/schemas/RecordView"}}}}
+        "4XX": {$ref: "#/components/responses/Error"}
+  /api/v1/admin/uci/{uci}/status:
+    post:
+      tags: [Operator]
+      summary: Change lifecycle status
+      operationId: adminUciStatus
+      parameters: [{$ref: "#/components/parameters/Uci"}]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {type: object, required: [status], properties: {status: {$ref: "#/components/schemas/Status"}, reason: {type: string, maxLength: 200}}}}}
+      responses:
+        "200": {description: Updated, content: {application/json: {schema: {type: object}}}}
+        "4XX": {$ref: "#/components/responses/Error"}
+  /api/v1/oversight/audit:
+    get:
+      tags: [Oversight]
+      summary: Audit events for independent review
+      operationId: oversightAudit
+      parameters: [{name: after, in: query, schema: {type: integer, minimum: 0}}, {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 1000}}]
+      responses:
+        "200": {description: Events, content: {application/json: {schema: {type: array, items: {$ref: "#/components/schemas/AuditEvent"}}}}}
+        "4XX": {$ref: "#/components/responses/Error"}
+  /api/v1/oversight/verify:
+    get:
+      tags: [Oversight]
+      summary: Check signatures, hash chain, sequence, second store and anchors
+      operationId: oversightVerify
+      responses:
+        "200": {description: Report, content: {application/json: {schema: {$ref: "#/components/schemas/VerifyReport"}}}}
+        "4XX": {$ref: "#/components/responses/Error"}
+  /api/v1/oversight/anchor:
+    post:
+      tags: [Oversight]
+      summary: Publish an anchor for the current audit head
+      operationId: oversightAnchor
+      responses:
+        "200": {description: Anchor, content: {application/json: {schema: {$ref: "#/components/schemas/Anchor"}}}}
+        "4XX": {$ref: "#/components/responses/Error"}
+components:
+  securitySchemes:
+    hmacSigned:
+      type: apiKey
+      in: header
+      name: X-Signature
+      description: Signed request. Send X-Key-Id, X-Timestamp, X-Nonce and X-Signature together.
+  parameters:
+    IdempotencyKey: {name: Idempotency-Key, in: header, required: false, schema: {type: string, maxLength: 80}, description: Repeats with the same key replay the first response.}
+    CaseId: {name: id, in: path, required: true, schema: {type: integer, minimum: 1}}
+    InstitutionId: {name: iid, in: path, required: true, schema: {type: string}}
+    Uci: {name: uci, in: path, required: true, schema: {type: string}}
+  responses:
+    Error:
+      description: Error
+      content: {application/json: {schema: {$ref: "#/components/schemas/Error"}}}
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: {type: object, required: [code, message], properties: {code: {type: string}, message: {type: string}}}
+    Health: {type: object, required: [status, version, profile_active], properties: {status: {const: ok}, version: {type: string}, profile_active: {type: string}}}
+    PublicKey: {type: object, required: [algorithm, public_key], properties: {algorithm: {const: Ed25519}, public_key: {type: string, pattern: "^[0-9a-f]{64}$"}}}
+    Uci: {type: string, pattern: "^SL-UCI-([0-9A-HJKMNP-TV-Z]{4}-){5}[0-9A-HJKMNP-TV-Z*~$=U]$|^SL-UCI-([0-9A-HJKMNP-TV-Z]{4}-){2}[0-9A-HJKMNP-TV-Z]{4}$"}
+    Token: {type: string, pattern: "^TK-[0-9A-F]{16,64}$"}
+    Status: {type: string, enum: [provisional, active, under_review, suspended, retired]}
+    PurposeCode: {type: string, minLength: 1, maxLength: 60}
+    LocalDuplicateCheck:
+      type: object
+      additionalProperties: false
+      required: [method, completed_at, procedure_ref]
+      properties:
+        method: {type: string, enum: [local_register_search, presented_uci_checked, local_mapping_found_none, manual_review]}
+        completed_at: {type: string, pattern: "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?Z?)?$"}
+        procedure_ref: {type: string, minLength: 1, maxLength: 120}
+    AssignRequest:
+      type: object
+      additionalProperties: false
+      required: [purpose, token]
+      properties:
+        purpose: {$ref: "#/components/schemas/PurposeCode"}
+        token: {$ref: "#/components/schemas/Token"}
+        provisional: {type: boolean}
+        local_duplicate_check_completed: {$ref: "#/components/schemas/LocalDuplicateCheck"}
+    AssignResponse:
+      type: object
+      required: [uci, status, profile, outcome]
+      properties:
+        uci: {$ref: "#/components/schemas/Uci"}
+        status: {$ref: "#/components/schemas/Status"}
+        profile: {type: string}
+        outcome: {type: string, enum: [issued, existing]}
+        alias_of: {$ref: "#/components/schemas/Uci"}
+        hold: {const: true}
+        advisory: {type: string}
+        replayed: {type: boolean}
+    MatchRequest:
+      type: object
+      additionalProperties: false
+      required: [purpose, token]
+      properties: {purpose: {$ref: "#/components/schemas/PurposeCode"}, token: {$ref: "#/components/schemas/Token"}}
+    MatchResponse:
+      type: object
+      required: [match, outcome, coverage]
+      properties:
+        match: {type: boolean}
+        outcome: {type: string, enum: [match, unable_to_determine, no_match_within_coverage]}
+        coverage: {type: string}
+        uci: {$ref: "#/components/schemas/Uci"}
+        status: {$ref: "#/components/schemas/Status"}
+        profile: {type: string}
+        alias_of: {$ref: "#/components/schemas/Uci"}
+        hold: {const: true}
+        advisory: {type: string}
+        human_review: {type: boolean}
+        correction_route: {type: string}
+    LinkRequest:
+      type: object
+      additionalProperties: false
+      required: [purpose, token, uci, association_basis]
+      properties:
+        purpose: {$ref: "#/components/schemas/PurposeCode"}
+        token: {$ref: "#/components/schemas/Token"}
+        uci: {type: string}
+        association_basis: {type: string, enum: [holder_presented_uci, document_checked, local_mapping_confirmed]}
+    LinkResponse:
+      type: object
+      required: [uci, status, profile, linked]
+      properties: {uci: {$ref: "#/components/schemas/Uci"}, status: {$ref: "#/components/schemas/Status"}, profile: {type: string}, linked: {const: true}, alias_of: {$ref: "#/components/schemas/Uci"}}
+    ValidateRequest:
+      type: object
+      additionalProperties: false
+      required: [purpose, uci]
+      properties: {purpose: {$ref: "#/components/schemas/PurposeCode"}, uci: {type: string}}
+    ValidateResponse:
+      oneOf:
+        - type: object
+          description: Inside the caller's linkage
+          required: [valid, status, profile]
+          properties: {valid: {type: boolean}, status: {$ref: "#/components/schemas/Status"}, profile: {type: string}, alias_of: {type: string}, hold: {const: true}}
+        - type: object
+          description: Outside the caller's linkage, one shape for unknown, retired and suspended
+          required: [valid, outcome]
+          additionalProperties: false
+          properties: {valid: {type: boolean}, outcome: {type: string, enum: [confirmed_active, not_confirmed]}}
+        - type: object
+          description: Not well formed
+          required: [valid, reason]
+          additionalProperties: false
+          properties: {valid: {const: false}, reason: {const: syntax}}
+    CaseOpenRequest:
+      type: object
+      additionalProperties: false
+      required: [uci, kind, detail]
+      properties:
+        uci: {type: string}
+        kind: {type: string, enum: [correction, dispute, duplicate]}
+        detail: {type: string, minLength: 1, maxLength: 500}
+        other_uci: {type: string}
+    CaseOpened: {type: object, required: [case_id, status, hold], properties: {case_id: {type: integer}, status: {const: open}, hold: {type: boolean}}}
+    RekeyRequest:
+      type: object
+      additionalProperties: false
+      required: [purpose, pairs]
+      properties:
+        purpose: {$ref: "#/components/schemas/PurposeCode"}
+        pairs:
+          type: array
+          minItems: 1
+          maxItems: 500
+          items: {type: object, additionalProperties: false, required: [old_token, new_token], properties: {old_token: {$ref: "#/components/schemas/Token"}, new_token: {$ref: "#/components/schemas/Token"}}}
+    RekeyResponse: {type: object, required: [rekeyed, missing, conflict], properties: {rekeyed: {type: integer}, missing: {type: integer}, conflict: {type: integer}}}
+    Notifications:
+      type: object
+      required: [notifications]
+      properties:
+        notifications:
+          type: array
+          items: {type: object, required: [id, kind, message, created], properties: {id: {type: integer}, uci: {type: [string, "null"]}, kind: {type: string}, message: {type: string}, created: {type: string}}}
+    ResolveRequest:
+      type: object
+      additionalProperties: false
+      required: [action]
+      properties:
+        action: {type: string, enum: [no_change, status, merge]}
+        new_status: {$ref: "#/components/schemas/Status"}
+        note: {type: string, maxLength: 300}
+        survivor: {type: string}
+        override_reason: {type: string, maxLength: 300}
+    ResolveResponse: {type: object, required: [case_id, status, action], properties: {case_id: {type: integer}, status: {const: closed}, action: {type: string}}}
+    AwaitingSecondReview:
+      type: object
+      required: [case_id, status, survivor, retired, survivor_basis, approvals, approvals_needed]
+      properties: {case_id: {type: integer}, status: {const: awaiting_second_review}, survivor: {type: string}, retired: {type: string}, survivor_basis: {type: string}, approvals: {type: integer}, approvals_needed: {type: integer}}
+    RollbackResponse: {type: object, required: [case_id, status, uci], properties: {case_id: {type: integer}, status: {const: rolled_back}, uci: {type: string}}}
+    ExitResponse:
+      type: object
+      required: [institution, status, export, export_count, note]
+      properties:
+        institution: {type: string}
+        status: {const: exited}
+        export_count: {type: integer}
+        note: {type: string}
+        export: {type: array, items: {type: object, required: [uci, purpose_code, created], properties: {uci: {type: string}, purpose_code: {type: string}, created: {type: string}}}}
+    Stats:
+      type: object
+      required: [ucis_issued, by_status, match_requests, total_requests, open_cases, request_success_24h, version]
+      properties: {ucis_issued: {type: integer}, by_status: {type: object, additionalProperties: {type: integer}}, match_requests: {type: integer}, total_requests: {type: integer}, open_cases: {type: integer}, request_success_24h: {type: number}, version: {type: string}}
+    RequestRow: {type: object, required: [ts, operation, result], properties: {ts: {type: string}, institution: {type: [string, "null"]}, institution_id: {type: [string, "null"]}, operation: {type: string}, purpose: {type: [string, "null"]}, result: {type: string}, uci: {type: [string, "null"]}}}
+    CaseRow: {type: object, required: [id, uci, kind, status, opened_by, detail, opened], properties: {id: {type: integer}, uci: {type: string}, kind: {type: string}, status: {type: string}, opened_by: {type: string}, detail: {type: string}, other_uci: {type: [string, "null"]}, opened: {type: string}, closed: {type: [string, "null"]}, resolution: {type: [string, "null"]}, approvals: {type: [string, "null"]}, survivor: {type: [string, "null"]}}}
+    Institution: {type: object, required: [id, name, sector, status, operations, purposes, accredited_until], properties: {id: {type: string}, name: {type: string}, sector: {type: string}, status: {type: string}, operations: {type: array, items: {type: string}}, purposes: {type: array, items: {type: string}}, accredited_until: {type: string}, created: {type: string}}}
+    Purpose:
+      type: object
+      required: [code, version, title, legal_instrument, legal_provision, effective_from, operations, status]
+      properties: {code: {type: string}, version: {type: integer}, title: {type: string}, legal_ref: {type: string}, legal_instrument: {type: string}, legal_provision: {type: string}, effective_from: {type: string}, effective_to: {type: [string, "null"]}, operations: {type: array, items: {type: string}}, provisional_allowed: {type: integer}, status: {type: string}}
+    AuditEvent: {type: object, required: [seq, ts, actor, operation, subject, detail, prev_hash, hash, signature], properties: {seq: {type: integer}, ts: {type: string}, actor: {type: string}, operation: {type: string}, subject: {type: string}, detail: {type: string}, prev_hash: {type: string}, hash: {type: string}, signature: {type: string}}}
+    RecordView: {type: object, required: [uci, status, profile, hold, created, updated, linked_institutions, cases], properties: {uci: {type: string}, status: {$ref: "#/components/schemas/Status"}, profile: {type: string}, hold: {type: boolean}, merged_into: {type: [string, "null"]}, created: {type: string}, updated: {type: string}, linked_institutions: {type: integer}, cases: {type: array, items: {type: object}}}}
+    VerifyReport: {type: object, required: [ok, authentic, chain_intact, events, head_seq], properties: {ok: {type: boolean}, authentic: {type: boolean}, chain_intact: {type: boolean}, events: {type: integer}, head_seq: {type: integer}, bad_signatures: {type: array}, chain_breaks: {type: array}, sequence_gaps: {type: array}, mirror_missing: {type: array}, mirror_mismatch: {type: array}, anchors_checked: {type: integer}, anchor_mismatch: {type: array}}}
+    Anchor: {type: object, required: [seq, ts, hash, head_signature], properties: {seq: {type: integer}, ts: {type: string}, hash: {type: string}, head_signature: {type: string}}}

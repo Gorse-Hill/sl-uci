@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SL-UCI Institutional Lookup</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="phone">
+<div class="phone-frame">
+  <div class="phone-head"><img src="/static/logo-full.png" alt="SL-UCI"><span class="note" id="who"></span></div>
+  <div class="phone-title">Institutional Lookup</div>
+  <div class="phone-body">
+    <label>Institution (demo sign-in)</label>
+    <select id="inst"></select>
+
+    <label>Lookup by Local Token</label>
+    <input id="token" class="mono" placeholder="TK-8F4D2A...">
+    <details style="margin-top:8px"><summary class="note">Generate a token from a local reference</summary>
+      <p class="note">The reference is tokenised here in the browser with the institution's key. Only the token is sent to SL-UCI.</p>
+      <div class="row"><input id="lref" placeholder="Local reference (synthetic)"><button class="btn sec fit" id="gen">Tokenise</button></div>
+    </details>
+
+    <label>Purpose</label>
+    <select id="purpose"></select>
+
+    <button class="big-btn" id="check">Check</button>
+    <div id="out"></div>
+  </div>
+</div>
+<script src="/static/sluci.js"></script>
+<script>
+let creds, cur;
+const $ = (id) => document.getElementById(id);
+const inst = () => creds.institutions[$("inst").value];
+function fillPurposes() {
+  $("purpose").replaceChildren(...inst().purposes.filter((p) => p !== "format_validation").map((p) => el("option", { value: p }, p.replace(/_/g, " "))));
+  $("who").textContent = inst().name;
+}
+const call = (path, body) => signedFetch(inst(), "POST", path, body);
+
+function resultCard(d) {
+  if (d.match) {
+    const held = !!d.hold;
+    return el("div", { class: "result " + (held ? "hold" : "") }, el("h4", {}, (held ? "⚠ " : "✔ ") + "Match Found"),
+      el("dl", {}, el("dt", {}, "UCI"), el("dd", { class: "mono" }, d.uci), el("dt", {}, "Status"), el("dd", {}, pill(d.status, d.status === "active" ? "ok" : "warn")),
+        d.alias_of ? [el("dt", {}, "Merged from"), el("dd", { class: "mono" }, d.alias_of)] : null),
+      held ? el("p", { class: "note" }, d.advisory) : null,
+      el("p", { class: "note" }, "Outcome: " + d.outcome.replace(/_/g, " ") + ". Coverage: " + d.coverage + ". " + d.correction_route),
+      el("p", {}, el("a", { href: "#", onclick: async (e) => {
+        e.preventDefault();
+        const v = await call("/api/v1/validate", { purpose: "format_validation", uci: d.uci });
+        if (v.ok) alert("Allowed details\n\nValid: " + v.data.valid + "\nStatus: " + v.data.status + "\nProfile: " + v.data.profile + "\n\nReview by a person before any adverse use.");
+        else alert(v.data.error.message);
+      } }, "View Allowed Details →")));
+  }
+  return el("div", { class: "result none" }, el("h4", {}, "No Match Within Coverage"),
+    el("p", { class: "note" }, "This token is not linked to a UCI under the selected purpose among " + d.coverage + ". Service continues through the local process."),
+    el("p", { class: "note" }, "Before issuing, the institution runs its own duplicate check. The method, date and procedure reference are recorded with the new UCI."),
+    el("select", { id: "dupm" }, ["local_register_search", "presented_uci_checked", "local_mapping_found_none", "manual_review"].map((m) => el("option", { value: m }, m.replace(/_/g, " ")))),
+    el("input", { id: "dupr", placeholder: "Procedure reference", value: "SOP-DEMO-01" }),
+    el("button", { class: "btn", onclick: async () => {
+      const r = await call("/api/v1/assign", { purpose: $("purpose").value, token: $("token").value.trim(),
+        local_duplicate_check_completed: { method: $("dupm").value, completed_at: new Date().toISOString().slice(0, 10), procedure_ref: $("dupr").value } });
+      $("out").replaceChildren(r.ok ? el("div", { class: "result" }, el("h4", {}, "UCI " + (r.data.outcome === "issued" ? "Issued" : "Found")), el("div", { class: "mono" }, r.data.uci), el("p", { class: "note" }, "Status: " + r.data.status)) : el("div", { class: "err" }, r.data.error.message));
+    } }, "Issue a UCI for this token"));
+}
+
+(async () => {
+  creds = await loadDemoCreds();
+  if (!creds) { $("out").textContent = "Demo credentials are not available."; return; }
+  $("inst").replaceChildren(...Object.entries(creds.institutions).map(([id, c]) => el("option", { value: id }, c.name + " (" + id + ")")));
+  $("inst").addEventListener("change", fillPurposes);
+  fillPurposes();
+  $("gen").addEventListener("click", async () => { if ($("lref").value) $("token").value = await tokenise(inst().token_key, $("lref").value, $("purpose").value); });
+  $("check").addEventListener("click", async () => {
+    const r = await call("/api/v1/match", { purpose: $("purpose").value, token: $("token").value.trim() });
+    $("out").replaceChildren(r.ok ? resultCard(r.data) : el("div", { class: "err" }, r.data.error.code + ": " + r.data.error.message));
+  });
+})();
+</script>
+</body>
+</html>
