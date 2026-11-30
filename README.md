@@ -73,6 +73,15 @@ POST /api/v1/match
 {"purpose": "social_protection_matching", "token": "TK-8F4D2A..."}
 ```
 
+## Research and development (matching, privacy, pilot calibration)
+
+- `sluci/linkage.py`: institution-side candidate matcher (part-level keyed Bloom filters, rare-part evidence in bits, graded part scores, birth-decade salt with probing). The registry never imports it and holds no names.
+- `tools/rnd/`: experiments 1 to 6 (`experiment.py`, `experiment3.py`, `frequency_attack.py`, `salting_cost.py`, `experiment6.py`); results in `docs/rnd/`.
+- `tools/pilot/pilot_calibrate.py`: reads a consented, de-identified pilot sample and returns thresholds with 95% intervals. `make_stand_in.py` writes a synthetic rehearsal file.
+- `assign` accepts `intake_evidence {name_part_count, birth_year_present}` and replies with an intake level and the fields to collect.
+- Reports: `docs/SL-UCI_RnD_Report_v1.1.*` and `docs/SL-UCI_Pilot_Calibration_Protocol_v1.0.*`.
+- Publish: `bash scripts/publish_to_github.sh` after `gh auth login`.
+
 ## Prototype boundaries (swap points for the production build)
 
 - Principal secrets are wrapped with a local master key. Production design uses HSM/KMS (WP-06).
